@@ -3,122 +3,270 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Chatbot</title>
+  <title>AI Chat with Accounts</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; height: 100vh; }
-    .app { width: 100%; max-width: 720px; display: flex; flex-direction: column; height: 100%; background: #1e293b; }
-    header { padding: 16px 20px; background: #0f172a; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { margin: 0; font-size: 1.1rem; }
-    header button { background: #334155; color: #f8fafc; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
-    header button:hover { background: #475569; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    
+    /* Auth Screen heheheh this is fun */
+    .auth-card { width: 100%; max-width: 380px; background: #1e293b; padding: 28px; border-radius: 16px; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    .auth-card h2 { margin: 0 0 8px; text-align: center; }
+    .auth-card p { margin: 0 0 20px; text-align: center; color: #94a3b8; font-size: 0.9rem; }
+    .auth-card input { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 1rem; }
+    .auth-card input:focus { outline: none; border-color: #3b82f6; }
+    .auth-card button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer; }
+    .auth-card button:hover { background: #1d4ed8; }
+    .toggle-link { display: block; text-align: center; margin-top: 16px; color: #38bdf8; cursor: pointer; font-size: 0.9rem; }
+    .auth-error { color: #f87171; font-size: 0.85rem; text-align: center; margin-bottom: 12px; min-height: 18px; }
+
+    /* Chat App L */
+    .app { display: none; width: 100%; max-width: 760px; flex-direction: column; height: 100vh; background: #1e293b; }
+    header { padding: 14px 20px; background: #0f172a; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.05rem; }
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    #status { font-size: 0.8rem; color: #38bdf8; }
+    .btn-sm { background: #334155; color: #f8fafc; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.82rem; }
+    .btn-sm:hover { background: #475569; }
+    .btn-danger { background: #7f1d1d; }
+    .btn-danger:hover { background: #991b1b; }
+
     #chat { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
     .msg { max-width: 80%; padding: 12px 16px; border-radius: 14px; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
     .user { align-self: flex-end; background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
     .bot { align-self: flex-start; background: #334155; color: #f1f5f9; border-bottom-left-radius: 4px; }
-    .error { align-self: center; background: #7f1d1d; color: #fecaca; font-size: 0.9rem; }
-    form { display: flex; gap: 10px; padding: 16px; background: #0f172a; border-top: 1px solid #334155; }
-    input { flex: 1; padding: 12px 14px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 1rem; outline: none; }
-    input:focus { border-color: #3b82f6; }
-    form button { padding: 12px 20px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
-    form button:disabled { opacity: 0.5; cursor: not-allowed; }
+    
+    form#chat-form { display: flex; gap: 10px; padding: 16px; background: #0f172a; border-top: 1px solid #334155; }
+    #chat-input { flex: 1; padding: 12px 14px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 1rem; outline: none; }
+    #chat-input:focus { border-color: #3b82f6; }
+    #send-btn { padding: 12px 20px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    #send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   </style>
 </head>
 <body>
-  <div class="app">
+
+  <!-- SIGN UP / LOG IN CARD sounds fun, right? -->
+  <div id="auth-screen" class="auth-card">
+    <h2 id="auth-title">Log In</h2>
+    <p id="auth-subtitle">Sign in to access your saved AI chats</p>
+    <div id="auth-error" class="auth-error"></div>
+    <form id="auth-form">
+      <input id="username" type="text" placeholder="Name" required autocomplete="username" />
+      <input id="password" type="password" placeholder="Password" required autocomplete="current-password" />
+      <button id="auth-submit" type="submit">Log In</button>
+    </form>
+    <span id="toggle-auth" class="toggle-link">Don't have an account? Sign Up</span>
+  </div>
+
+  <!-- hello -->
+  <div id="chat-app" class="app">
     <header>
-      <h1>🤖 AI Chat Bot</h1>
-      <button onclick="setApiKey()">Set API Key</button>
+      <div>
+        <h1>🤖 AI Bot <span id="user-badge" style="color:#94a3b8; font-weight:normal;"></span></h1>
+        <span id="status">Loading AI model...</span>
+      </div>
+      <div class="header-right">
+        <button class="btn-sm" onclick="clearUserChat()">Clear Chat</button>
+        <button class="btn-sm btn-danger" onclick="logout()">Log Out</button>
+      </div>
     </header>
 
-    <div id="chat">
-      <div class="msg bot">Hi! Click "Set API Key" at the top right, paste your Gemini API key, and say hello.</div>
-    </div>
+    <div id="chat"></div>
 
-    <form id="form">
-      <input id="input" type="text" placeholder="Type a message..." autocomplete="off" required />
-      <button id="send" type="submit">Send</button>
+    <form id="chat-form">
+      <input id="chat-input" type="text" placeholder="Waiting for AI model to load..." disabled autocomplete="off" required />
+      <button id="send-btn" type="submit" disabled>Send</button>
     </form>
   </div>
 
-  <script>
+  <script type="module">
+    import { pipeline } from "https://jsdelivr.net";
+
+    // account storage logic
+    let isSignUp = false;
+    let currentUser = localStorage.getItem("ai_current_user") || null;
+    let generator = null;
+    let modelReady = false;
+
+    const authScreen = document.getElementById("auth-screen");
+    const chatApp = document.getElementById("chat-app");
+    const authTitle = document.getElementById("auth-title");
+    const authSubtitle = document.getElementById("auth-subtitle");
+    const authSubmit = document.getElementById("auth-submit");
+    const toggleAuth = document.getElementById("toggle-auth");
+    const authError = document.getElementById("auth-error");
+    const authForm = document.getElementById("auth-form");
+
     const chatBox = document.getElementById("chat");
-    const form = document.getElementById("form");
-    const input = document.getElementById("input");
-    const sendBtn = document.getElementById("send");
+    const chatForm = document.getElementById("chat-form");
+    const chatInput = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("send-btn");
+    const statusEl = document.getElementById("status");
+    const userBadge = document.getElementById("user-badge");
 
-    // Stores chat history so the bot remembers previous messages
-    const history = [];
-
-    function setApiKey() {
-      const current = localStorage.getItem("gemini_api_key") || "";
-      const key = prompt("Paste your Gemini API Key (saved only in your browser):", current);
-      if (key !== null) {
-        localStorage.setItem("gemini_api_key", key.trim());
-        addMessage("API key saved locally in your browser!", "bot");
-      }
+    function getUsers() {
+      return JSON.parse(localStorage.getItem("ai_users") || "{}");
     }
 
-    function addMessage(text, role) {
+    function saveUsers(users) {
+      localStorage.setItem("ai_users", JSON.stringify(users));
+    }
+
+    // switch between Log In and Sign Up
+    toggleAuth.addEventListener("click", () => {
+      isSignUp = !isSignUp;
+      authError.textContent = "";
+      authTitle.textContent = isSignUp ? "Create Account" : "Log In";
+      authSubtitle.textContent = isSignUp ? "Sign up to save your chat history" : "Sign in to access your saved AI chats";
+      authSubmit.textContent = isSignUp ? "Sign Up" : "Log In";
+      toggleAuth.textContent = isSignUp ? "Already have an account? Log In" : "Don't have an account? Sign Up";
+    });
+
+    // handling sign up or log in
+    authForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value;
+      const users = getUsers();
+
+      if (isSignUp) {
+        if (users[name]) {
+          authError.textContent = "That name is already taken.";
+          return;
+        }
+        users[name] = { password: pass, chats: [] };
+        saveUsers(users);
+        loginUser(name);
+      } else {
+        if (!users[name] || users[name].password !== pass) {
+          authError.textContent = "Invalid name or password.";
+          return;
+        }
+        loginUser(name);
+      }
+    });
+
+    function loginUser(name) {
+      currentUser = name;
+      localStorage.setItem("ai_current_user", name);
+      authScreen.style.display = "none";
+      chatApp.style.display = "flex";
+      userBadge.textContent = `(${name})`;
+      renderSavedChats();
+      if (!generator) initAI();
+    }
+
+    window.logout = function() {
+      currentUser = null;
+      localStorage.removeItem("ai_current_user");
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+      authError.textContent = "";
+      chatApp.style.display = "none";
+      authScreen.style.display = "block";
+    };
+
+    window.clearUserChat = function() {
+      if (!currentUser) return;
+      const users = getUsers();
+      users[currentUser].chats = [];
+      saveUsers(users);
+      renderSavedChats();
+    };
+
+    function addBubble(text, role) {
       const div = document.createElement("div");
-      div.className = `msg ${role}`;
+      div.className = `msg ${role === "user" ? "user" : "bot"}`;
       div.textContent = text;
       chatBox.appendChild(div);
       chatBox.scrollTop = chatBox.scrollHeight;
       return div;
     }
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-
-      const apiKey = localStorage.getItem("gemini_api_key");
-      if (!apiKey) {
-        addMessage("Please click 'Set API Key' at the top right first.", "error");
-        return;
+    function renderSavedChats() {
+      chatBox.innerHTML = "";
+      const users = getUsers();
+      const saved = users[currentUser]?.chats || [];
+      if (saved.length === 0) {
+        addBubble(`Welcome, ${currentUser}! Your chats will automatically save to your account.`, "assistant");
+      } else {
+        saved.forEach(msg => addBubble(msg.content, msg.role));
       }
+    }
 
-      addMessage(text, "user");
-      history.push({ role: "user", parts: [{ text }] });
-      input.value = "";
-      sendBtn.disabled = true;
-
-      const loadingMsg = addMessage("Thinking...", "bot");
-
+    // engine for AI is over here
+    async function initAI() {
       try {
-        const res = await fetch(
-          "https://googleapis.com",
+        generator = await pipeline(
+          "text-generation",
+          "onnx-community/Qwen2.5-0.5B-Instruct",
           {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "x-goog-api-key": apiKey
-            },
-            body: JSON.stringify({
-              systemInstruction: {
-                parts: [{ text: "You are a helpful, friendly AI assistant." }]
-              },
-              contents: history
-            })
+            dtype: "q4",
+            progress_callback: (p) => {
+              if (p.status === "progress") {
+                statusEl.textContent = `Downloading AI: ${Math.round(p.progress)}%`;
+              }
+            }
           }
         );
-
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || "API request failed");
-
-        const reply = data.candidates[0].content.parts[0].text;
-        loadingMsg.textContent = reply;
-        history.push({ role: "model", parts: [{ text: reply }] });
-      } catch (err) {
-        loadingMsg.className = "msg error";
-        loadingMsg.textContent = `Error: ${err.message}`;
-        history.pop();
-      } finally {
+        modelReady = true;
+        statusEl.textContent = "🟢 AI Ready";
+        chatInput.disabled = false;
         sendBtn.disabled = false;
-        input.focus();
+        chatInput.placeholder = "Type a message...";
+      } catch (err) {
+        statusEl.textContent = "🔴 Failed to load AI";
+      }
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!modelReady || !currentUser) return;
+
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      const users = getUsers();
+      users[currentUser].chats.push({ role: "user", content: text });
+      saveUsers(users);
+
+      addBubble(text, "user");
+      chatInput.value = "";
+      chatInput.disabled = true;
+      sendBtn.disabled = true;
+
+      const replyDiv = addBubble("Thinking...", "assistant");
+
+      try {
+        const conversation = [
+          { role: "system", content: `You are a helpful AI assistant talking to ${currentUser}.` },
+          ...users[currentUser].chats
+        ];
+
+        const output = await generator(conversation, {
+          max_new_tokens: 256,
+          temperature: 0.7,
+          do_sample: true
+        });
+
+        const botReply = output[0].generated_text.at(-1).content;
+        replyDiv.textContent = botReply;
+
+        const updatedUsers = getUsers();
+        updatedUsers[currentUser].chats.push({ role: "assistant", content: botReply });
+        saveUsers(updatedUsers);
+      } catch (err) {
+        replyDiv.textContent = "Error: " + err.message;
+      } finally {
+        chatInput.disabled = false;
+        sendBtn.disabled = false;
+        chatInput.focus();
       }
     });
+
+    // Note to self: if it doesnt auto log in its over here
+    if (currentUser && getUsers()[currentUser]) {
+      loginUser(currentUser);
+    }
   </script>
 </body>
 </html>
