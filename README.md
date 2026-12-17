@@ -24,9 +24,9 @@ A 100% browser-based AI chatbot built with pure HTML, CSS, and JavaScript. No **
 3.  Ta-Da! You did it! Now you can change your bio, change your name and/or the AI's name, and use the calculator!
 #
 ## 🛠️ Built With
-#
+
 - **HTML5 & CSS3** (Responsive Flexbox & Grid layout)
 - **Vanilla JavaScript (ES Modules)**
 - **Hugging Face Transformers.js** (`onnx-community/Qwen2.5-0.5B-Instruct`)
-
+#
 ## Thanks!
