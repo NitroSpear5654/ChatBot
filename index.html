@@ -8,24 +8,28 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #0b1120; color: #f8fafc; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
 
-    /* Auth & Modal Cards */
     .card { width: 100%; max-width: 420px; background: #1e293b; padding: 26px; border-radius: 16px; border: 1px solid #334155; box-shadow: 0 12px 30px rgba(0,0,0,0.5); max-height: 92vh; overflow-y: auto; }
     .card h2 { margin: 0 0 6px; text-align: center; }
     .card p { margin: 0 0 18px; text-align: center; color: #94a3b8; font-size: 0.9rem; }
     .card input, .card select, .card textarea { width: 100%; padding: 10px 12px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 0.92rem; }
     .card input:focus, .card select:focus, .card textarea:focus { outline: none; border-color: #3b82f6; }
-    .btn-primary { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer; }
+
+    .btn-primary { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 10px; }
     .btn-primary:hover { background: #1d4ed8; }
-    .toggle-link { display: block; text-align: center; margin-top: 16px; color: #38bdf8; cursor: pointer; font-size: 0.9rem; user-select: none; }
-    .toggle-link:hover { text-decoration: underline; }
+    .btn-green { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #16a34a; color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 10px; }
+    .btn-green:hover { background: #15803d; }
+    .btn-secondary { width: 100%; padding: 10px; border: 1px solid #475569; border-radius: 8px; background: #0f172a; color: #cbd5e1; font-weight: 600; font-size: 0.92rem; cursor: pointer; margin-bottom: 10px; }
+    .btn-secondary:hover { background: #334155; color: #fff; }
+    .btn-guest { width: 100%; padding: 10px; border: 1px dashed #64748b; border-radius: 8px; background: transparent; color: #94a3b8; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .btn-guest:hover { background: #0f172a; color: #f8fafc; border-color: #94a3b8; }
+    .hidden { display: none !important; }
+
     .msg-status { font-size: 0.85rem; text-align: center; margin-bottom: 10px; min-height: 18px; }
     .err { color: #f87171; }
     .ok { color: #4ade80; }
 
-    /* Main Workspace Layout */
     .workspace { display: none; width: 100%; max-width: 1240px; height: 96vh; background: #1e293b; border-radius: 16px; border: 1px solid #334155; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.5); }
 
-    /* Left Side Navigation Rail */
     .side-rail { width: 74px; background: #090d16; border-right: 1px solid #334155; display: flex; flex-direction: column; align-items: center; padding: 16px 8px; gap: 14px; }
     .rail-btn { width: 56px; padding: 10px 4px; border-radius: 12px; border: 1px solid transparent; background: #1e293b; color: #cbd5e1; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 600; transition: 0.15s; }
     .rail-btn:hover { background: #334155; color: #fff; border-color: #475569; }
@@ -34,7 +38,6 @@
     .rail-danger { background: #450a0a; color: #fca5a5; }
     .rail-danger:hover { background: #7f1d1d; color: #fff; }
 
-    /* Center Chat Area */
     .chat-section { flex: 1; display: flex; flex-direction: column; min-width: 0; background: #1e293b; }
     header { padding: 14px 20px; background: #0f172a; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     header h1 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
@@ -46,7 +49,6 @@
     .bot { align-self: flex-start; background: #334155; color: #f1f5f9; border-bottom-left-radius: 4px; }
     .bot-text { white-space: pre-wrap; }
 
-    /* Code Block with Copy Button */
     .code-wrapper { margin: 10px 0; background: #090d16; border: 1px solid #475569; border-radius: 10px; overflow: hidden; }
     .code-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #172033; border-bottom: 1px solid #334155; font-size: 0.78rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
     .copy-btn { background: #2563eb; color: #fff; border: none; border-radius: 5px; padding: 4px 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
@@ -54,14 +56,12 @@
     .copy-btn.copied { background: #16a34a; }
     .code-wrapper pre { margin: 0; padding: 12px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; color: #e2e8f0; line-height: 1.45; }
 
-    /* Input Bar */
     form#chat-form { display: flex; gap: 10px; padding: 14px 16px; background: #0f172a; border-top: 1px solid #334155; }
     #chat-input { flex: 1; padding: 12px 14px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 1rem; outline: none; }
     #chat-input:focus { border-color: #3b82f6; }
     #send-btn { padding: 12px 22px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
     #send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* Right Side Scientific Calculator Panel */
     .calc-panel { width: 330px; background: #0f172a; border-left: 1px solid #334155; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
     .calc-title { font-size: 0.88rem; font-weight: 700; color: #94a3b8; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
     .deg-btn { background: #1e293b; color: #38bdf8; border: 1px solid #334155; border-radius: 6px; padding: 3px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
@@ -84,7 +84,6 @@
     .calc-ask-btn { margin-top: 10px; width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #38bdf8; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
     .calc-ask-btn:hover { background: #334155; }
 
-    /* Account & Settings Modal */
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); justify-content: center; align-items: center; padding: 16px; z-index: 50; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-header h3 { margin: 0; }
@@ -92,6 +91,7 @@
     .close-btn:hover { color: #fff; }
     label { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px; font-weight: 600; }
     .account-stats { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.85rem; display: flex; justify-content: space-between; }
+    .guest-notice { background: #172033; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin-bottom: 14px; font-size: 0.86rem; color: #cbd5e1; line-height: 1.5; }
 
     @media (max-width: 860px) {
       .workspace { height: 100vh; border-radius: 0; flex-direction: column; }
@@ -103,23 +103,23 @@
 </head>
 <body>
 
-  <!-- AUTH SCREEN (SIGN UP / LOG IN) -->
   <div id="auth-screen" class="card">
     <h2 id="auth-title">Log In</h2>
     <p id="auth-subtitle">Sign in to access your saved chats & custom AI</p>
     <div id="auth-msg" class="msg-status err"></div>
-    <form id="auth-form">
-      <input id="username" type="text" placeholder="Name" required autocomplete="username" />
-      <input id="password" type="password" placeholder="Password" required autocomplete="current-password" />
-      <button id="auth-submit" class="btn-primary" type="submit">Log In</button>
-    </form>
-    <span id="toggle-auth" class="toggle-link">Don't have an account? Sign Up</span>
+    <div id="auth-box">
+      <input id="username" type="text" placeholder="Name" autocomplete="username" />
+      <input id="password" type="password" placeholder="Password" autocomplete="current-password" />
+      <button id="login-submit-btn" class="btn-primary" type="button">Log In</button>
+      <button id="signup-submit-btn" class="btn-green hidden" type="button">Sign Up</button>
+      <button id="switch-to-signup-btn" class="btn-secondary" type="button">Sign Up</button>
+      <button id="switch-to-login-btn" class="btn-secondary hidden" type="button">Back to Log In</button>
+      <button id="guest-mode-btn" class="btn-guest" type="button">Continue as Guest (Not Saved)</button>
+    </div>
   </div>
 
-  <!-- MAIN WORKSPACE -->
   <div id="workspace" class="workspace">
 
-    <!-- LEFT SIDE ACCOUNT RAIL -->
     <aside class="side-rail">
       <button id="account-side-btn" class="rail-btn" type="button" title="View & Edit Account">
         <span class="icon">👤</span>
@@ -129,26 +129,25 @@
         <span class="icon">🧮</span>
         <span>Calc</span>
       </button>
-      <button id="clear-chat-btn" class="rail-btn" type="button" title="Clear Saved Chats">
+      <button id="clear-chat-btn" class="rail-btn" type="button" title="Clear Chat">
         <span class="icon">🗑️</span>
         <span>Clear</span>
       </button>
       <div class="rail-spacer"></div>
-      <button id="logout-btn" class="rail-btn rail-danger" type="button" title="Log Out">
+      <button id="logout-btn" class="rail-btn rail-danger" type="button" title="Exit / Log Out">
         <span class="icon">🚪</span>
-        <span>Log Out</span>
+        <span id="logout-label">Log Out</span>
       </button>
     </aside>
 
-    <!-- CENTER CHAT AREA -->
     <main class="chat-section">
       <header>
         <div>
           <h1>🤖 <span id="header-bot-name">ChatBot</span></h1>
-          <span id="ai-status">Loading AI brain...</span>
+          <span id="ai-status">Initializing AI engine...</span>
         </div>
         <div style="font-size:0.85rem; color:#94a3b8;">
-          Signed in as <strong id="header-username" style="color:#f8fafc;"></strong>
+          <span id="session-label">Signed in as</span> <strong id="header-username" style="color:#f8fafc;"></strong>
         </div>
       </header>
 
@@ -160,7 +159,6 @@
       </form>
     </main>
 
-    <!-- RIGHT SIDE SCIENTIFIC CALCULATOR -->
     <aside id="calc-panel" class="calc-panel">
       <div>
         <div class="calc-title">
@@ -174,42 +172,36 @@
       </div>
 
       <div class="calc-grid" id="calc-grid">
-        <!-- Row 1: Trig & Constants -->
         <button type="button" class="calc-btn calc-sci" data-val="sin(">sin</button>
         <button type="button" class="calc-btn calc-sci" data-val="cos(">cos</button>
         <button type="button" class="calc-btn calc-sci" data-val="tan(">tan</button>
         <button type="button" class="calc-btn calc-sci" data-val="π">π</button>
         <button type="button" class="calc-btn calc-sci" data-val="e">e</button>
 
-        <!-- Row 2: Logs, Roots & Clear -->
         <button type="button" class="calc-btn calc-sci" data-val="log(">log</button>
         <button type="button" class="calc-btn calc-sci" data-val="ln(">ln</button>
         <button type="button" class="calc-btn calc-sci" data-val="√(">√</button>
         <button type="button" class="calc-btn calc-sci" data-val="^">xʸ</button>
         <button type="button" class="calc-btn calc-clear" data-val="C">C</button>
 
-        <!-- Row 3: Parentheses, Factorial, 7-9, Divide -->
         <button type="button" class="calc-btn calc-sci" data-val="(">(</button>
         <button type="button" class="calc-btn" data-val="7">7</button>
         <button type="button" class="calc-btn" data-val="8">8</button>
         <button type="button" class="calc-btn" data-val="9">9</button>
         <button type="button" class="calc-btn calc-op" data-val="/">÷</button>
 
-        <!-- Row 4: Right Paren, 4-6, Multiply -->
         <button type="button" class="calc-btn calc-sci" data-val=")">)</button>
         <button type="button" class="calc-btn" data-val="4">4</button>
         <button type="button" class="calc-btn" data-val="5">5</button>
         <button type="button" class="calc-btn" data-val="6">6</button>
         <button type="button" class="calc-btn calc-op" data-val="*">×</button>
 
-        <!-- Row 5: Factorial, 1-3, Subtract -->
         <button type="button" class="calc-btn calc-sci" data-val="!">n!</button>
         <button type="button" class="calc-btn" data-val="1">1</button>
         <button type="button" class="calc-btn" data-val="2">2</button>
         <button type="button" class="calc-btn" data-val="3">3</button>
         <button type="button" class="calc-btn calc-op" data-val="-">−</button>
 
-        <!-- Row 6: Percent, 0, Dot, Backspace, Equals, Add -->
         <button type="button" class="calc-btn calc-sci" data-val="%">%</button>
         <button type="button" class="calc-btn" data-val="0">0</button>
         <button type="button" class="calc-btn" data-val=".">.</button>
@@ -222,7 +214,6 @@
     </aside>
   </div>
 
-  <!-- ACCOUNT & SETTINGS MODAL -->
   <div id="account-modal" class="modal-backdrop">
     <div class="card">
       <div class="modal-header">
@@ -230,83 +221,157 @@
         <button id="close-account-btn" class="close-btn" type="button">&times;</button>
       </div>
 
-      <div class="account-stats">
-        <span>User: <strong id="acc-username"></strong></span>
-        <span>Saved Messages: <strong id="acc-msg-count">0</strong></span>
+      <div id="guest-modal-view" class="hidden">
+        <div class="guest-notice">
+          You are currently in <strong>Guest Mode</strong>. None of your messages or settings are saved, and your chat will disappear when you leave or refresh.
+        </div>
+        <button id="guest-to-signup-btn" class="btn-green" type="button">Create an Account to Save Chats</button>
       </div>
 
-      <div id="account-msg" class="msg-status ok"></div>
+      <div id="user-modal-view">
+        <div class="account-stats">
+          <span>User: <strong id="acc-username"></strong></span>
+          <span>Saved Messages: <strong id="acc-msg-count">0</strong></span>
+        </div>
 
-      <form id="account-form">
-        <label for="user-bio">Your Bio (So the AI knows you better)</label>
-        <textarea id="user-bio" rows="3" placeholder="e.g., I'm a student learning Python and algebra. I love space facts and dry dad jokes!"></textarea>
+        <div id="account-msg" class="msg-status ok"></div>
 
-        <label for="bot-name-input">AI Bot Name (Default: ChatBot)</label>
-        <input id="bot-name-input" type="text" placeholder="ChatBot" required />
+        <form id="account-form">
+          <label for="user-bio">Your Bio (So the AI knows you better)</label>
+          <textarea id="user-bio" rows="3" placeholder="e.g., I'm a student learning Python and algebra. I love space facts and dry dad jokes!"></textarea>
 
-        <label for="bot-mode">AI Specialty Mode</label>
-        <select id="bot-mode">
-          <option value="balanced">All-Rounder (Math, JS/HTML/Python & Jokes)</option>
-          <option value="coder">Strict Coding & Math Tutor</option>
-          <option value="comedian">Stand-Up Comedian + Tech Nerd</option>
-        </select>
+          <label for="bot-name-input">AI Bot Name (Default: ChatBot)</label>
+          <input id="bot-name-input" type="text" placeholder="ChatBot" required />
 
-        <label for="custom-bio">Bot Instructions (Optional)</label>
-        <input id="custom-bio" type="text" placeholder="e.g., Always explain code line by line" />
+          <label for="bot-mode">AI Specialty Mode</label>
+          <select id="bot-mode">
+            <option value="balanced">All-Rounder (Math, JS/HTML/Python & Jokes)</option>
+            <option value="coder">Strict Coding & Math Tutor</option>
+            <option value="comedian">Stand-Up Comedian + Tech Nerd</option>
+          </select>
 
-        <label for="new-password">Change Password (leave blank to keep current)</label>
-        <input id="new-password" type="password" placeholder="New password" />
+          <label for="custom-bio">Bot Instructions (Optional)</label>
+          <input id="custom-bio" type="text" placeholder="e.g., Always explain code line by line" />
 
-        <button class="btn-primary" type="submit">Save Account Changes</button>
-      </form>
+          <label for="new-password">Change Password (leave blank to keep current)</label>
+          <input id="new-password" type="password" placeholder="New password" />
+
+          <button class="btn-primary" type="submit">Save Account Changes</button>
+        </form>
+      </div>
     </div>
   </div>
 
-  <!-- SCRIPT 1: ACCOUNTS, CODE BLOCKS & SCIENTIFIC CALCULATOR -->
   <script>
-    let isSignUp = false;
-    let currentUser = localStorage.getItem("ai_current_user") || null;
+    let memoryStore = { users: {}, current: null };
+    let currentUser = null;
+    let isGuest = false;
+    let guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", chats: [] };
+
+    function readStorage(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writeStorage(key, val) {
+      try {
+        if (val === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    function getUsers() {
+      try {
+        const raw = readStorage("ai_users");
+        if (raw) {
+          memoryStore.users = JSON.parse(raw);
+        }
+      } catch (e) {}
+      return memoryStore.users;
+    }
+
+    function saveUsers(users) {
+      memoryStore.users = users;
+      writeStorage("ai_users", JSON.stringify(users));
+    }
+
+    function getSavedCurrentUser() {
+      const saved = readStorage("ai_current_user");
+      if (saved) memoryStore.current = saved;
+      return memoryStore.current;
+    }
+
+    function setSavedCurrentUser(name) {
+      memoryStore.current = name;
+      writeStorage("ai_current_user", name);
+    }
+
+    function getActiveProfile() {
+      if (isGuest) return guestSession;
+      return getUsers()[currentUser];
+    }
+
+    function saveActiveProfile(profile) {
+      if (isGuest) {
+        guestSession = profile;
+        return;
+      }
+      const users = getUsers();
+      users[currentUser] = profile;
+      saveUsers(users);
+    }
 
     const authScreen = document.getElementById("auth-screen");
     const workspace = document.getElementById("workspace");
     const authTitle = document.getElementById("auth-title");
     const authSubtitle = document.getElementById("auth-subtitle");
-    const authSubmit = document.getElementById("auth-submit");
-    const toggleAuth = document.getElementById("toggle-auth");
     const authMsg = document.getElementById("auth-msg");
-    const authForm = document.getElementById("auth-form");
+
+    const loginSubmitBtn = document.getElementById("login-submit-btn");
+    const signupSubmitBtn = document.getElementById("signup-submit-btn");
+    const switchToSignupBtn = document.getElementById("switch-to-signup-btn");
+    const switchToLoginBtn = document.getElementById("switch-to-login-btn");
+    const guestModeBtn = document.getElementById("guest-mode-btn");
 
     const chatBox = document.getElementById("chat");
     const headerUsername = document.getElementById("header-username");
+    const sessionLabel = document.getElementById("session-label");
     const headerBotName = document.getElementById("header-bot-name");
+    const logoutLabel = document.getElementById("logout-label");
 
     const accountModal = document.getElementById("account-modal");
     const accountForm = document.getElementById("account-form");
     const accountMsg = document.getElementById("account-msg");
+    const guestModalView = document.getElementById("guest-modal-view");
+    const userModalView = document.getElementById("user-modal-view");
 
-    function getUsers() {
-      try {
-        return JSON.parse(localStorage.getItem("ai_users") || "{}");
-      } catch {
-        return {};
-      }
-    }
-
-    function saveUsers(users) {
-      localStorage.setItem("ai_users", JSON.stringify(users));
-    }
-
-    toggleAuth.addEventListener("click", () => {
-      isSignUp = !isSignUp;
+    function showSignUpScreen() {
       authMsg.textContent = "";
-      authTitle.textContent = isSignUp ? "Create Account" : "Log In";
-      authSubtitle.textContent = isSignUp ? "Sign up to save your chats & customize ChatBot" : "Sign in to access your saved chats & custom AI";
-      authSubmit.textContent = isSignUp ? "Sign Up" : "Log In";
-      toggleAuth.textContent = isSignUp ? "Already have an account? Log In" : "Don't have an account? Sign Up";
-    });
+      authTitle.textContent = "Create Account";
+      authSubtitle.textContent = "Sign up to save your chats & customize ChatBot";
+      loginSubmitBtn.classList.add("hidden");
+      switchToSignupBtn.classList.add("hidden");
+      signupSubmitBtn.classList.remove("hidden");
+      switchToLoginBtn.classList.remove("hidden");
+    }
 
-    authForm.addEventListener("submit", (e) => {
-      e.preventDefault();
+    function showLogInScreen() {
+      authMsg.textContent = "";
+      authTitle.textContent = "Log In";
+      authSubtitle.textContent = "Sign in to access your saved chats & custom AI";
+      signupSubmitBtn.classList.add("hidden");
+      switchToLoginBtn.classList.add("hidden");
+      loginSubmitBtn.classList.remove("hidden");
+      switchToSignupBtn.classList.remove("hidden");
+    }
+
+    switchToSignupBtn.addEventListener("click", showSignUpScreen);
+    switchToLoginBtn.addEventListener("click", showLogInScreen);
+
+    function handleSignUp() {
       const name = document.getElementById("username").value.trim();
       const pass = document.getElementById("password").value;
       const users = getUsers();
@@ -315,88 +380,149 @@
         authMsg.textContent = "Please enter both a name and password.";
         return;
       }
-
-      if (isSignUp) {
-        if (users[name]) {
-          authMsg.textContent = "That name is already taken. Try logging in.";
-          return;
-        }
-        users[name] = {
-          password: pass,
-          userBio: "",
-          botName: "ChatBot",
-          mode: "balanced",
-          customBio: "",
-          chats: []
-        };
-        saveUsers(users);
-        loginUser(name);
-      } else {
-        if (!users[name] || users[name].password !== pass) {
-          authMsg.textContent = "Wrong name or password.";
-          return;
-        }
-        if (!users[name].botName) users[name].botName = "ChatBot";
-        if (users[name].userBio === undefined) users[name].userBio = "";
-        saveUsers(users);
-        loginUser(name);
+      if (users[name]) {
+        authMsg.textContent = "That name is already taken. Click Back to Log In.";
+        return;
       }
-    });
+      users[name] = {
+        password: pass,
+        userBio: "",
+        botName: "ChatBot",
+        mode: "balanced",
+        customBio: "",
+        chats: []
+      };
+      saveUsers(users);
+      loginUser(name);
+    }
 
-    function loginUser(name) {
-      currentUser = name;
-      localStorage.setItem("ai_current_user", name);
-      const user = getUsers()[name];
+    function handleLogIn() {
+      const name = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value;
+      const users = getUsers();
+
+      if (!name || !pass) {
+        authMsg.textContent = "Please enter both a name and password.";
+        return;
+      }
+      if (!users[name] || users[name].password !== pass) {
+        authMsg.textContent = "Wrong name or password.";
+        return;
+      }
+      if (!users[name].botName) users[name].botName = "ChatBot";
+      if (users[name].userBio === undefined) users[name].userBio = "";
+      saveUsers(users);
+      loginUser(name);
+    }
+
+    function enterGuestMode() {
+      isGuest = true;
+      currentUser = "Guest";
+      guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", chats: [] };
+      setSavedCurrentUser(null);
 
       authScreen.style.display = "none";
       workspace.style.display = "flex";
-      headerUsername.textContent = name;
-      headerBotName.textContent = user.botName || "ChatBot";
+      sessionLabel.textContent = "Mode:";
+      headerUsername.textContent = "Guest (Not Saved)";
+      headerBotName.textContent = "ChatBot";
+      logoutLabel.textContent = "Exit";
 
       renderSavedChats();
       if (window.startAIModel) window.startAIModel();
     }
 
-    document.getElementById("logout-btn").addEventListener("click", () => {
+    signupSubmitBtn.addEventListener("click", handleSignUp);
+    loginSubmitBtn.addEventListener("click", handleLogIn);
+    guestModeBtn.addEventListener("click", enterGuestMode);
+
+    document.getElementById("password").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (!signupSubmitBtn.classList.contains("hidden")) {
+          handleSignUp();
+        } else {
+          handleLogIn();
+        }
+      }
+    });
+
+    function loginUser(name) {
+      isGuest = false;
+      currentUser = name;
+      setSavedCurrentUser(name);
+      const user = getUsers()[name];
+
+      authScreen.style.display = "none";
+      workspace.style.display = "flex";
+      sessionLabel.textContent = "Signed in as";
+      headerUsername.textContent = name;
+      headerBotName.textContent = user.botName || "ChatBot";
+      logoutLabel.textContent = "Log Out";
+
+      renderSavedChats();
+      if (window.startAIModel) window.startAIModel();
+    }
+
+    function exitToAuth(openSignUp) {
+      isGuest = false;
       currentUser = null;
-      localStorage.removeItem("ai_current_user");
+      guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", chats: [] };
+      setSavedCurrentUser(null);
       document.getElementById("username").value = "";
       document.getElementById("password").value = "";
       authMsg.textContent = "";
+      accountModal.style.display = "none";
       workspace.style.display = "none";
       authScreen.style.display = "block";
+      if (openSignUp) showSignUpScreen();
+      else showLogInScreen();
+    }
+
+    document.getElementById("logout-btn").addEventListener("click", function() {
+      exitToAuth(false);
     });
 
-    document.getElementById("clear-chat-btn").addEventListener("click", () => {
+    document.getElementById("guest-to-signup-btn").addEventListener("click", function() {
+      exitToAuth(true);
+    });
+
+    document.getElementById("clear-chat-btn").addEventListener("click", function() {
       if (!currentUser) return;
-      const users = getUsers();
-      users[currentUser].chats = [];
-      saveUsers(users);
+      const profile = getActiveProfile();
+      profile.chats = [];
+      saveActiveProfile(profile);
       renderSavedChats();
     });
 
-    // Side Account Button & Modal
-    document.getElementById("account-side-btn").addEventListener("click", () => {
+    document.getElementById("account-side-btn").addEventListener("click", function() {
       if (!currentUser) return;
-      const user = getUsers()[currentUser];
-      document.getElementById("acc-username").textContent = currentUser;
-      document.getElementById("acc-msg-count").textContent = (user.chats || []).length;
-      document.getElementById("user-bio").value = user.userBio || "";
-      document.getElementById("bot-name-input").value = user.botName || "ChatBot";
-      document.getElementById("bot-mode").value = user.mode || "balanced";
-      document.getElementById("custom-bio").value = user.customBio || "";
-      document.getElementById("new-password").value = "";
-      accountMsg.textContent = "";
+      if (isGuest) {
+        guestModalView.classList.remove("hidden");
+        userModalView.classList.add("hidden");
+      } else {
+        guestModalView.classList.add("hidden");
+        userModalView.classList.remove("hidden");
+        const user = getUsers()[currentUser];
+        document.getElementById("acc-username").textContent = currentUser;
+        document.getElementById("acc-msg-count").textContent = (user.chats || []).length;
+        document.getElementById("user-bio").value = user.userBio || "";
+        document.getElementById("bot-name-input").value = user.botName || "ChatBot";
+        document.getElementById("bot-mode").value = user.mode || "balanced";
+        document.getElementById("custom-bio").value = user.customBio || "";
+        document.getElementById("new-password").value = "";
+        accountMsg.textContent = "";
+      }
       accountModal.style.display = "flex";
     });
 
-    document.getElementById("close-account-btn").addEventListener("click", () => {
+    document.getElementById("close-account-btn").addEventListener("click", function() {
       accountModal.style.display = "none";
     });
 
-    accountForm.addEventListener("submit", (e) => {
+    accountForm.addEventListener("submit", function(e) {
       e.preventDefault();
-      if (!currentUser) return;
+      if (!currentUser || isGuest) return;
       const users = getUsers();
       const newBotName = document.getElementById("bot-name-input").value.trim() || "ChatBot";
 
@@ -412,20 +538,19 @@
 
       saveUsers(users);
       headerBotName.textContent = newBotName;
-      accountMsg.textContent = `Account saved! ${newBotName} now uses your updated bio.`;
-      setTimeout(() => { accountModal.style.display = "none"; }, 900);
+      accountMsg.textContent = "Account saved! " + newBotName + " now uses your updated bio.";
+      setTimeout(function() { accountModal.style.display = "none"; }, 900);
     });
 
-    // --- FORMATTING BOT MESSAGES WITH COPY CODE BUTTONS ---
     function renderMessageContent(container, text) {
       container.innerHTML = "";
-      const parts = text.split(/(```[\s\(\S\)]*?```)/g);
+      const parts = text.split(/(```[\s\S]*?```)/g);
 
-      parts.forEach(part => {
+      parts.forEach(function(part) {
         if (part.startsWith("```") && part.endsWith("```")) {
           const lines = part.slice(3, -3).split("\n");
           let lang = "code";
-          if (lines.length > 1 && /^[a-zA-Z0-9+#-]+$/.test(lines[0].trim())) {
+          if (lines.length > 1 && /^[a-zA-Z0-9+#-]+\$/.test(lines[0].trim())) {
             lang = lines.shift().trim();
           }
           const codeText = lines.join("\n").trim();
@@ -443,16 +568,16 @@
           copyBtn.type = "button";
           copyBtn.className = "copy-btn";
           copyBtn.textContent = "Copy Code";
-          copyBtn.addEventListener("click", async () => {
+          copyBtn.addEventListener("click", async function() {
             try {
               await navigator.clipboard.writeText(codeText);
               copyBtn.textContent = "Copied!";
               copyBtn.classList.add("copied");
-              setTimeout(() => {
+              setTimeout(function() {
                 copyBtn.textContent = "Copy Code";
                 copyBtn.classList.remove("copied");
               }, 1600);
-            } catch {
+            } catch (err) {
               copyBtn.textContent = "Failed";
             }
           });
@@ -479,7 +604,7 @@
 
     function addBubble(text, role) {
       const div = document.createElement("div");
-      div.className = `msg ${role === "user" ? "user" : "bot"}`;
+      div.className = "msg " + (role === "user" ? "user" : "bot");
       if (role === "user") {
         div.textContent = text;
       } else {
@@ -492,29 +617,28 @@
 
     function renderSavedChats() {
       chatBox.innerHTML = "";
-      const users = getUsers();
-      const user = users[currentUser];
-      const botName = user?.botName || "ChatBot";
-      const saved = user?.chats || [];
+      const user = getActiveProfile();
+      const botName = (user && user.botName) ? user.botName : "ChatBot";
+      const saved = (user && user.chats) ? user.chats : [];
 
       if (saved.length === 0) {
-        addBubble(`Hi ${currentUser}! I'm ${botName}. Add a bio in your Account tab on the left so I can get to know you, or ask me for math help, JavaScript/HTML/Python code, or a joke!`, "assistant");
+        if (isGuest) {
+          addBubble("Welcome, Guest! I'm ChatBot. Your messages in Guest Mode are not saved—ask me for math help, JavaScript/HTML/Python code, or a joke!", "assistant");
+        } else {
+          addBubble("Hi " + currentUser + "! I'm " + botName + ". Add a bio in your Account tab on the left so I can get to know you, or ask me for math help, JavaScript/HTML/Python code, or a joke!", "assistant");
+        }
       } else {
-        saved.forEach(msg => addBubble(msg.content, msg.role));
+        saved.forEach(function(msg) { addBubble(msg.content, msg.role); });
       }
     }
 
     function buildSystemPrompt(user) {
       const botName = user.botName || "ChatBot";
-      const bioSection = user.userBio
-        ? `\nAbout the user (${currentUser}): "${user.userBio}". Tailor your examples, tone, and jokes to fit who they are.`
+      const bioSection = (!isGuest && user.userBio)
+        ? '\nAbout the user (' + currentUser + '): "' + user.userBio + '". Tailor your examples, tone, and jokes to fit who they are.'
         : "";
 
-      const baseSkills = `Your name is ${botName}. You are talking to ${currentUser}.${bioSection}
-You are an expert at:
-1. Math: Show clear step-by-step calculations and verify all numbers accurately.
-2. Coding: Always wrap JavaScript, HTML, and Python code inside triple backticks with the language name (e.g., \`\`\`python, \`\`\`html, \`\`\`javascript) so the user can copy it cleanly.
-3. Jokes: Tell clever, genuinely funny jokes and coding puns when asked.`;
+      const baseSkills = "Your name is " + botName + ". You are talking to " + currentUser + "." + bioSection + "\nYou are an expert at:\n1. Math: Show clear step-by-step calculations and verify all numbers accurately.\n2. Coding: Always wrap JavaScript, HTML, and Python code inside triple backticks with the language name (e.g., ```python, ```html, ```javascript) so the user can copy it cleanly.\n3. Jokes: Tell clever, genuinely funny jokes and coding puns when asked.";
 
       let modeExtra = "";
       if (user.mode === "coder") {
@@ -523,18 +647,17 @@ You are an expert at:
         modeExtra = " Be extra funny and include witty jokes or programming puns in your answers.";
       }
 
-      const custom = user.customBio ? `\nUser custom instruction: ${user.customBio}` : "";
+      const custom = (!isGuest && user.customBio) ? "\nUser custom instruction: " + user.customBio : "";
       return baseSkills + modeExtra + custom;
     }
 
-    // --- SCIENTIFIC CALCULATOR LOGIC ---
     const calcScreen = document.getElementById("calc-screen");
     const calcExpr = document.getElementById("calc-expr");
     const degToggle = document.getElementById("deg-toggle");
     let currentExpr = "";
     let useDegrees = true;
 
-    degToggle.addEventListener("click", () => {
+    degToggle.addEventListener("click", function() {
       useDegrees = !useDegrees;
       degToggle.textContent = useDegrees ? "DEG" : "RAD";
     });
@@ -549,20 +672,16 @@ You are an expert at:
 
     function safeEvalMath(rawExpr) {
       try {
-        // Auto-close any unclosed parentheses
         const openParens = (rawExpr.match(/\(/g) || []).length;
         const closeParens = (rawExpr.match(/\)/g) || []).length;
         let expr = rawExpr + ")".repeat(Math.max(0, openParens - closeParens));
 
-        // Insert implicit multiplication (e.g., 2π -> 2*π, 2(3) -> 2*(3), )( -> )*( )
         expr = expr
           .replace(/(\d)(π|e|\(|sin|cos|tan|log|ln|√)/g, "$1*$2")
           .replace(/(\)|π|e)(\d|\(|π|e)/g, "$1*$2");
 
-        // Replace factorials like 5! -> fact(5)
         expr = expr.replace(/(\d+(?:\.\d+)?)!/g, "fact($1)");
 
-        // Map scientific tokens to JS Math helpers
         expr = expr
           .replace(/π/g, "Math.PI")
           .replace(/\be\b/g, "Math.E")
@@ -575,19 +694,19 @@ You are an expert at:
           .replace(/cos\(/g, "_cos(")
           .replace(/tan\(/g, "_tan(");
 
-        const _sin = (x) => useDegrees ? Math.sin(x * Math.PI / 180) : Math.sin(x);
-        const _cos = (x) => useDegrees ? Math.cos(x * Math.PI / 180) : Math.cos(x);
-        const _tan = (x) => {
+        const _sin = function(x) { return useDegrees ? Math.sin(x * Math.PI / 180) : Math.sin(x); };
+        const _cos = function(x) { return useDegrees ? Math.cos(x * Math.PI / 180) : Math.cos(x); };
+        const _tan = function(x) {
           if (useDegrees && Math.abs(x % 180) === 90) return NaN;
           return useDegrees ? Math.tan(x * Math.PI / 180) : Math.tan(x);
         };
 
-        const fn = new Function("_sin", "_cos", "_tan", "fact", `"use strict"; return (${expr});`);
+        const fn = new Function("_sin", "_cos", "_tan", "fact", '"use strict"; return (' + expr + ");");
         const result = fn(_sin, _cos, _tan, factorial);
 
         if (typeof result !== "number" || !isFinite(result) || isNaN(result)) return "Error";
         return String(Math.round(result * 1e10) / 1e10);
-      } catch {
+      } catch (e) {
         return "Error";
       }
     }
@@ -595,12 +714,12 @@ You are an expert at:
     function evaluateNow() {
       if (!currentExpr) return;
       const ans = safeEvalMath(currentExpr);
-      calcExpr.textContent = `${currentExpr} =`;
+      calcExpr.textContent = currentExpr + " =";
       calcScreen.value = ans;
       currentExpr = ans === "Error" ? "" : ans;
     }
 
-    document.getElementById("calc-grid").addEventListener("click", (e) => {
+    document.getElementById("calc-grid").addEventListener("click", function(e) {
       const btn = e.target.closest("button");
       if (!btn) return;
       const val = btn.dataset.val;
@@ -610,7 +729,6 @@ You are an expert at:
         calcExpr.textContent = "";
         calcScreen.value = "0";
       } else if (val === "DEL") {
-        // Delete multi-character function names cleanly if at the end
         const funcMatch = currentExpr.match(/(sin\(|cos\(|tan\(|log\(|ln\(|√\()$/);
         if (funcMatch) {
           currentExpr = currentExpr.slice(0, -funcMatch[0].length);
@@ -627,7 +745,7 @@ You are an expert at:
 
     document.getElementById("calc-equals-bar").addEventListener("click", evaluateNow);
 
-    document.getElementById("toggle-calc-btn").addEventListener("click", () => {
+    document.getElementById("toggle-calc-btn").addEventListener("click", function() {
       const panel = document.getElementById("calc-panel");
       if (window.innerWidth <= 860) {
         panel.classList.toggle("mobile-show");
@@ -636,24 +754,22 @@ You are an expert at:
       }
     });
 
-    document.getElementById("send-calc-to-chat").addEventListener("click", () => {
+    document.getElementById("send-calc-to-chat").addEventListener("click", function() {
       const input = document.getElementById("chat-input");
       if (input.disabled) return;
       const modeTag = useDegrees ? "degrees" : "radians";
-      const exprText = calcExpr.textContent ? `${calcExpr.textContent} ${calcScreen.value}` : calcScreen.value;
-      input.value = `Can you check and explain this scientific calculation (${modeTag}): ${exprText}`;
+      const exprText = calcExpr.textContent ? calcExpr.textContent + " " + calcScreen.value : calcScreen.value;
+      input.value = "Can you check and explain this scientific calculation (" + modeTag + "): " + exprText;
       input.focus();
     });
 
-    if (currentUser && getUsers()[currentUser]) {
-      loginUser(currentUser);
+    const savedUser = getSavedCurrentUser();
+    if (savedUser && getUsers()[savedUser]) {
+      loginUser(savedUser);
     }
   </script>
 
-  <!-- SCRIPT 2: BROWSER AI ENGINE -->
   <script type="module">
-    import { pipeline } from "https://jsdelivr.net";
-
     const chatForm = document.getElementById("chat-form");
     const chatInput = document.getElementById("chat-input");
     const sendBtn = document.getElementById("send-btn");
@@ -662,18 +778,35 @@ You are an expert at:
     let generator = null;
     let isLoading = false;
 
+    async function loadTransformersLibrary() {
+      const urls = [
+        "https://jsdelivr.net",
+        "https://esm.sh"
+      ];
+      for (const url of urls) {
+        try {
+          return await import(url);
+        } catch (e) {}
+      }
+      throw new Error("Could not reach AI CDN. Check your internet connection.");
+    }
+
     window.startAIModel = async function() {
       if (generator || isLoading) return;
       isLoading = true;
+      aiStatus.textContent = "Connecting to AI engine...";
       try {
-        generator = await pipeline(
+        const lib = await loadTransformersLibrary();
+        generator = await lib.pipeline(
           "text-generation",
           "onnx-community/Qwen2.5-0.5B-Instruct",
           {
             dtype: "q4",
-            progress_callback: (p) => {
+            progress_callback: function(p) {
               if (p.status === "progress") {
-                aiStatus.textContent = `Downloading AI brain: ${Math.round(p.progress)}%`;
+                aiStatus.textContent = "Downloading AI brain: " + Math.round(p.progress) + "%";
+              } else if (p.status === "initiate") {
+                aiStatus.textContent = "Loading model files...";
               }
             }
           }
@@ -683,7 +816,7 @@ You are an expert at:
         sendBtn.disabled = false;
         chatInput.placeholder = "Ask for math help, JS/HTML/Python code, or a joke...";
       } catch (err) {
-        aiStatus.textContent = "🔴 AI failed to load: " + err.message;
+        aiStatus.textContent = "🔴 AI error: " + err.message;
       } finally {
         isLoading = false;
       }
@@ -691,16 +824,16 @@ You are an expert at:
 
     if (currentUser) window.startAIModel();
 
-    chatForm.addEventListener("submit", async (e) => {
+    chatForm.addEventListener("submit", async function(e) {
       e.preventDefault();
       if (!generator || !currentUser) return;
 
       const text = chatInput.value.trim();
       if (!text) return;
 
-      const users = getUsers();
-      users[currentUser].chats.push({ role: "user", content: text });
-      saveUsers(users);
+      const profile = getActiveProfile();
+      profile.chats.push({ role: "user", content: text });
+      saveActiveProfile(profile);
 
       addBubble(text, "user");
       chatInput.value = "";
@@ -710,9 +843,9 @@ You are an expert at:
       const replyDiv = addBubble("Thinking...", "assistant");
 
       try {
-        const recentChats = users[currentUser].chats.slice(-12);
+        const recentChats = profile.chats.slice(-12);
         const conversation = [
-          { role: "system", content: buildSystemPrompt(users[currentUser]) },
+          { role: "system", content: buildSystemPrompt(profile) },
           ...recentChats
         ];
 
@@ -725,9 +858,9 @@ You are an expert at:
         const botReply = output[0].generated_text.at(-1).content;
         renderMessageContent(replyDiv, botReply);
 
-        const updatedUsers = getUsers();
-        updatedUsers[currentUser].chats.push({ role: "assistant", content: botReply });
-        saveUsers(updatedUsers);
+        const updatedProfile = getActiveProfile();
+        updatedProfile.chats.push({ role: "assistant", content: botReply });
+        saveActiveProfile(updatedProfile);
       } catch (err) {
         replyDiv.textContent = "Error: " + err.message;
       } finally {
@@ -735,6 +868,11 @@ You are an expert at:
         sendBtn.disabled = false;
         chatInput.focus();
       }
+    });
+  </script>
+</body>
+</html>
+
     });
   </script>
 </body>
