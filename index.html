@@ -13,15 +13,13 @@
     .card p { margin: 0 0 16px; text-align: center; color: #94a3b8; font-size: 0.9rem; }
     .card input, .card select, .card textarea { width: 100%; padding: 10px 12px; margin-bottom: 10px; background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 8px; font-size: 0.92rem; }
     .card input:focus, .card select:focus, .card textarea:focus { outline: none; border-color: #3b82f6; }
-    .btn-primary, .btn-green, .btn-secondary, .btn-guest { width: 100%; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn-primary, .btn-green, .btn-secondary { width: 100%; border-radius: 8px; font-weight: 600; cursor: pointer; }
     .btn-primary { padding: 11px; margin-bottom: 8px; border: none; background: #2563eb; color: #fff; font-size: 1rem; }
     .btn-primary:hover { background: #1d4ed8; }
     .btn-green { padding: 11px; margin-bottom: 8px; border: none; background: #16a34a; color: #fff; font-size: 1rem; }
     .btn-green:hover { background: #15803d; }
     .btn-secondary { padding: 10px; margin-bottom: 8px; border: 1px solid #475569; background: #0f172a; color: #cbd5e1; font-size: 0.92rem; }
     .btn-secondary:hover { background: #334155; color: #fff; }
-    .btn-guest { padding: 10px; border: 1px dashed #64748b; background: transparent; color: #94a3b8; font-size: 0.9rem; }
-    .btn-guest:hover { background: #0f172a; color: #f8fafc; border-color: #94a3b8; }
     .msg-status { min-height: 18px; margin-bottom: 8px; text-align: center; font-size: 0.85rem; }
     .err { color: #f87171; }
     .ok { color: #4ade80; }
@@ -78,7 +76,6 @@
     .close-btn { border: none; background: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer; }
     label { display: block; margin-bottom: 4px; color: #94a3b8; font-size: 0.8rem; font-weight: 600; }
     .account-stats { padding: 10px 12px; margin-bottom: 12px; display: flex; justify-content: space-between; background: #0f172a; border: 1px solid #334155; border-radius: 10px; font-size: 0.85rem; }
-    .guest-notice { padding: 12px; margin-bottom: 14px; background: #172033; border: 1px solid #334155; border-radius: 10px; color: #cbd5e1; font-size: 0.86rem; line-height: 1.5; }
     .arcade-card { max-width: 480px; text-align: center; }
     .arcade-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .arcade-btns button { padding: 10px 6px; border: 1px solid #475569; border-radius: 8px; background: #0f172a; color: #f8fafc; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
@@ -101,10 +98,9 @@
     <input id="username" type="text" placeholder="Name" autocomplete="username" />
     <input id="password" type="password" placeholder="Password" autocomplete="current-password" />
     <button id="login-submit-btn" class="btn-primary" type="button">Log In</button>
-    <button id="signup-submit-btn" class="btn-green hidden" type="button">Sign Up</button>
+    <button id="signup-submit-btn" class="btn-green hidden" type="button">Create Account</button>
     <button id="switch-to-signup-btn" class="btn-secondary" type="button">Sign Up</button>
     <button id="switch-to-login-btn" class="btn-secondary hidden" type="button">Back to Log In</button>
-    <button id="guest-mode-btn" class="btn-guest" type="button">Continue as Guest (Not Saved)</button>
   </div>
 
   <div id="workspace" class="workspace">
@@ -114,7 +110,7 @@
       <button id="toggle-calc-btn" class="rail-btn" type="button"><span class="icon">🧮</span><span>Calc</span></button>
       <button id="clear-chat-btn" class="rail-btn" type="button"><span class="icon">🗑️</span><span>Clear</span></button>
       <div class="rail-spacer"></div>
-      <button id="logout-btn" class="rail-btn rail-danger" type="button"><span class="icon">🚪</span><span id="logout-label">Log Out</span></button>
+      <button id="logout-btn" class="rail-btn rail-danger" type="button"><span class="icon">🚪</span><span>Log Out</span></button>
     </aside>
 
     <main class="chat-section">
@@ -124,7 +120,7 @@
           <span id="ai-status">🟢 Ready — Math, JS / HTML / Python & Jokes</span>
         </div>
         <div class="header-right">
-          <div class="header-user"><span id="session-label">Signed in as</span> <strong id="header-username"></strong></div>
+          <div class="header-user">Signed in as <strong id="header-username"></strong></div>
           <button id="panic-btn" class="panic-btn" type="button" title="Press Escape twice or click">🚨 Panic Button</button>
         </div>
       </header>
@@ -180,37 +176,31 @@
   <div id="account-modal" class="modal-backdrop">
     <div class="card">
       <div class="modal-header"><h3>👤 Settings & Account</h3><button id="close-account-btn" class="close-btn" type="button">&times;</button></div>
-      <label for="panic-dest">🚨 Panic Button Destination (Click or Double-Esc)</label>
-      <select id="panic-dest">
-        <option value="https://stmath.com">ST Math</option>
-        <option value="https://google.com">Google Classroom</option>
-        <option value="https://khanacademy.org">Khan Academy</option>
-      </select>
-      <div id="guest-modal-view" class="hidden">
-        <div class="guest-notice">You are in <strong>Guest Mode</strong>. Nothing is saved once you leave or refresh.</div>
-        <button id="guest-to-signup-btn" class="btn-green" type="button">Create an Account to Save Chats</button>
-      </div>
-      <div id="user-modal-view">
-        <div class="account-stats"><span>User: <strong id="acc-username"></strong></span><span>Saved Messages: <strong id="acc-msg-count">0</strong></span></div>
-        <div id="account-msg" class="msg-status ok"></div>
-        <form id="account-form">
-          <label for="user-bio">Your Bio (So the AI knows you better)</label>
-          <textarea id="user-bio" rows="2" placeholder="e.g., I'm a student learning Python and algebra."></textarea>
-          <label for="bot-name-input">AI Bot Name (Default: ChatBot)</label>
-          <input id="bot-name-input" type="text" placeholder="ChatBot" required />
-          <label for="bot-mode">AI Specialty Mode</label>
-          <select id="bot-mode">
-            <option value="balanced">All-Rounder (Math, JS/HTML/Python & Jokes)</option>
-            <option value="coder">Strict Coding & Math Tutor</option>
-            <option value="comedian">Stand-Up Comedian + Tech Nerd</option>
-          </select>
-          <label for="custom-bio">Bot Instructions (Optional)</label>
-          <input id="custom-bio" type="text" placeholder="e.g., Always explain code line by line" />
-          <label for="new-password">Change Password (leave blank to keep current)</label>
-          <input id="new-password" type="password" placeholder="New password" />
-          <button class="btn-primary" type="submit">Save Account Changes</button>
-        </form>
-      </div>
+      <div class="account-stats"><span>User: <strong id="acc-username"></strong></span><span>Saved Messages: <strong id="acc-msg-count">0</strong></span></div>
+      <div id="account-msg" class="msg-status ok"></div>
+      <form id="account-form">
+        <label for="panic-dest">🚨 Panic Button Destination (Click or Double-Esc)</label>
+        <select id="panic-dest">
+          <option value="https://stmath.com">ST Math</option>
+          <option value="https://google.com">Google Classroom</option>
+          <option value="https://khanacademy.org">Khan Academy</option>
+        </select>
+        <label for="user-bio">Your Bio (So the AI knows you better)</label>
+        <textarea id="user-bio" rows="2" placeholder="e.g., I'm a student learning Python and algebra."></textarea>
+        <label for="bot-name-input">AI Bot Name (Default: ChatBot)</label>
+        <input id="bot-name-input" type="text" placeholder="ChatBot" required />
+        <label for="bot-mode">AI Specialty Mode</label>
+        <select id="bot-mode">
+          <option value="balanced">All-Rounder (Math, JS/HTML/Python & Jokes)</option>
+          <option value="coder">Strict Coding & Math Tutor</option>
+          <option value="comedian">Stand-Up Comedian + Tech Nerd</option>
+        </select>
+        <label for="custom-bio">Bot Instructions (Optional)</label>
+        <input id="custom-bio" type="text" placeholder="e.g., Always explain code line by line" />
+        <label for="new-password">Change Password (leave blank to keep current)</label>
+        <input id="new-password" type="password" placeholder="New password" />
+        <button class="btn-primary" type="submit">Save Account Changes</button>
+      </form>
     </div>
   </div>
 
@@ -231,14 +221,13 @@
     const byId = (id) => document.getElementById(id);
     const DEFAULT_PANIC = "https://stmath.com";
     const store = { users: {}, current: null };
-    let currentUser = null, isGuest = false, currentExpr = "", useDegrees = true, lastEscTime = 0, gameLoop = null;
-    let guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", panicUrl: DEFAULT_PANIC, chats: [] };
+    let currentUser = null, currentExpr = "", useDegrees = true, lastEscTime = 0, gameLoop = null;
 
     const getUsers = () => { try { const r = localStorage.getItem("ai_users"); if (r) store.users = JSON.parse(r); } catch (e) {} return store.users; };
     const saveUsers = (u) => { store.users = u; try { localStorage.setItem("ai_users", JSON.stringify(u)); } catch (e) {} };
     const setSavedUser = (name) => { store.current = name; try { name ? localStorage.setItem("ai_current_user", name) : localStorage.removeItem("ai_current_user"); } catch (e) {} };
-    const getProfile = () => isGuest ? guestSession : getUsers()[currentUser];
-    const saveProfile = (p) => { if (isGuest) { guestSession = p; return; } const u = getUsers(); u[currentUser] = p; saveUsers(u); };
+    const getProfile = () => getUsers()[currentUser];
+    const saveProfile = (p) => { const u = getUsers(); u[currentUser] = p; saveUsers(u); };
 
     const triggerPanic = () => {
       const p = currentUser ? getProfile() : null;
@@ -251,23 +240,21 @@
 
     function toggleAuthUI(signUp) {
       byId("auth-msg").textContent = "";
-      byId("auth-title").textContent = signUp ? "Create Account" : "Log In";
-      byId("auth-subtitle").textContent = signUp ? "Sign up to save your chats & customize ChatBot" : "Sign in to access your saved chats & custom AI";
+      byId("auth-title").textContent = signUp ? "Sign Up" : "Log In";
+      byId("auth-subtitle").textContent = signUp ? "Create an account to save your chats & custom AI" : "Sign in to access your saved chats & custom AI";
       byId("login-submit-btn").classList.toggle("hidden", signUp);
       byId("switch-to-signup-btn").classList.toggle("hidden", signUp);
       byId("signup-submit-btn").classList.toggle("hidden", !signUp);
       byId("switch-to-login-btn").classList.toggle("hidden", !signUp);
     }
 
-    function openWorkspace(name, guest) {
-      isGuest = guest; currentUser = name;
+    function openWorkspace(name) {
+      currentUser = name;
       const p = getProfile();
       byId("auth-screen").style.display = "none";
       byId("workspace").style.display = "flex";
-      byId("session-label").textContent = guest ? "Mode:" : "Signed in as";
-      byId("header-username").textContent = guest ? "Guest (Not Saved)" : name;
+      byId("header-username").textContent = name;
       byId("header-bot-name").textContent = p.botName || "ChatBot";
-      byId("logout-label").textContent = guest ? "Exit" : "Log Out";
       renderChats();
       if (window.startAIModel) window.startAIModel();
     }
@@ -282,7 +269,7 @@
       } else if (!users[name] || users[name].password !== pass) {
         byId("auth-msg").textContent = "Wrong name or password."; return;
       }
-      setSavedUser(name); openWorkspace(name, false);
+      setSavedUser(name); openWorkspace(name);
     }
 
     function renderMessageContent(container, text) {
@@ -322,15 +309,14 @@
       byId("chat").innerHTML = "";
       const p = getProfile(), saved = p.chats || [];
       if (!saved.length) {
-        addBubble(isGuest
-          ? "Welcome, Guest! I'm ChatBot. Your messages aren't saved—ask me for math help, JS/HTML/Python code, or a joke!"
-          : "Hi " + currentUser + "! I'm " + (p.botName || "ChatBot") + ". Add a bio in Account on the left, or ask me for math, code, or a joke!", "assistant");
+        addBubble("Hi " + currentUser + "! I'm " + (p.botName || "ChatBot") + ". Add a bio in Account on the left, or ask me for math, code, or a joke!", "assistant");
       } else saved.forEach((m) => addBubble(m.content, m.role));
     }
 
     function safeEvalMath(raw) {
       try {
-        const open = (raw.match(/\(/g) \vert{}\vert{} []).length, close = (raw.match(/\)/g) || []).length;
+        const openMatches = raw.match(/\(/g), closeMatches = raw.match(/\)/g);
+        const open = openMatches ? openMatches.length : 0, close = closeMatches ? closeMatches.length : 0;
         let expr = (raw + ")".repeat(Math.max(0, open - close)))
           .replace(/(\d)(π|e|\(\vert{}sin\vert{}cos\vert{}tan\vert{}log\vert{}ln\vert{}√)/g, (_, a, b) => a + "*" + b) .replace(/(\)|π|e)(\d|\(|π|e)/g, (_, a, b) => a + "*" + b)
           .replace(/(\d+(?:\.\d+)?)!/g, (_, n) => "fact(" + n + ")")
@@ -357,7 +343,7 @@
       if (/joke|funny|pun|laugh/.test(low)) return jokes[Math.floor(Math.random() * jokes.length)];
       if (low.includes("python")) return "```python\ndef greet(name):\n    return f\"Hello, {name}! 2 + 2 = {2 + 2}\"\n\nprint(greet(\"" + currentUser + "\"))\n```";
       if (low.includes("html")) return "```html\n<!DOCTYPE html>\n<html>\n<body>\n  <h1>Hello, " + currentUser + "!</h1>\n</body>\n</html>\n```";
-      if (/javascript|\bjs\b|code/.test(low)) return "```javascript\nconst sum = (arr) => arr.reduce((a, b) => a + b, 0);\nconsole.log(sum([1, 2, 3, 4]));\n```";
+      if (/javascript|\bjs\b|code/.test(low)) return "```javascript\nconst sum = (arr) => arr.reduce((a, b) => a + b, 0);\nconsole.log(sum([10, 20, 30]));\n```";
       const clean = prompt.replace(/can you check and explain this scientific calculation \((degrees|radians)\):|what is|calculate|solve|=|\?/gi, "").trim();
       if (/[0-9]/.test(clean) && /[+\-*/^%√π()]|sin|cos|tan|log|ln/.test(clean)) {
         const ans = safeEvalMath(clean);
@@ -367,9 +353,9 @@
     };
 
     window.buildSystemPrompt = (p) => {
-      const bio = !isGuest && p.userBio ? '\nAbout ' + currentUser + ': "' + p.userBio + '".' : "";
+      const bio = p.userBio ? '\nAbout ' + currentUser + ': "' + p.userBio + '".' : "";
       const extra = p.mode === "coder" ? " Prioritize clean code & exact math." : p.mode === "comedian" ? " Include witty jokes." : "";
-      return "You are " + (p.botName || "ChatBot") + " talking to " + currentUser + "." + bio + " Wrap JS, HTML, and Python code in triple backticks." + extra + (!isGuest && p.customBio ? " " + p.customBio : "");
+      return "You are " + (p.botName || "ChatBot") + " talking to " + currentUser + "." + bio + " Wrap JS, HTML, and Python code in triple backticks." + extra + (p.customBio ? " " + p.customBio : "");
     };
 
     const canvas = byId("arcade-canvas"), ctx = canvas.getContext("2d");
@@ -464,10 +450,8 @@
     byId("switch-to-login-btn").onclick = () => toggleAuthUI(false);
     byId("signup-submit-btn").onclick = () => handleAuth(true);
     byId("login-submit-btn").onclick = () => handleAuth(false);
-    byId("guest-mode-btn").onclick = () => { guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", panicUrl: DEFAULT_PANIC, chats: [] }; openWorkspace("Guest", true); };
     byId("password").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); handleAuth(!byId("signup-submit-btn").classList.contains("hidden")); } };
-    byId("logout-btn").onclick = () => { isGuest = false; currentUser = null; setSavedUser(null); byId("username").value = ""; byId("password").value = ""; byId("account-modal").style.display = "none"; byId("workspace").style.display = "none"; byId("auth-screen").style.display = "block"; toggleAuthUI(false); };
-    byId("guest-to-signup-btn").onclick = () => { byId("logout-btn").click(); toggleAuthUI(true); };
+    byId("logout-btn").onclick = () => { currentUser = null; setSavedUser(null); byId("username").value = ""; byId("password").value = ""; byId("account-modal").style.display = "none"; byId("workspace").style.display = "none"; byId("auth-screen").style.display = "block"; toggleAuthUI(false); };
     byId("clear-chat-btn").onclick = () => { const p = getProfile(); p.chats = []; saveProfile(p); renderChats(); };
 
     byId("panic-dest").onchange = () => {
@@ -480,25 +464,28 @@
     byId("account-side-btn").onclick = () => {
       const u = getProfile();
       byId("panic-dest").value = u.panicUrl || DEFAULT_PANIC;
-      byId("guest-modal-view").classList.toggle("hidden", !isGuest);
-      byId("user-modal-view").classList.toggle("hidden", isGuest);
-      if (!isGuest) {
-        byId("acc-username").textContent = currentUser; byId("acc-msg-count").textContent = (u.chats || []).length;
-        byId("user-bio").value = u.userBio || ""; byId("bot-name-input").value = u.botName || "ChatBot";
-        byId("bot-mode").value = u.mode || "balanced"; byId("custom-bio").value = u.customBio || "";
-        byId("new-password").value = ""; byId("account-msg").textContent = "";
-      }
+      byId("acc-username").textContent = currentUser;
+      byId("acc-msg-count").textContent = (u.chats || []).length;
+      byId("user-bio").value = u.userBio || "";
+      byId("bot-name-input").value = u.botName || "ChatBot";
+      byId("bot-mode").value = u.mode || "balanced";
+      byId("custom-bio").value = u.customBio || "";
+      byId("new-password").value = "";
+      byId("account-msg").textContent = "";
       byId("account-modal").style.display = "flex";
     };
     byId("close-account-btn").onclick = () => { byId("account-modal").style.display = "none"; };
     byId("account-form").onsubmit = (e) => {
-      e.preventDefault(); if (isGuest) return;
+      e.preventDefault();
       const u = getProfile();
       u.panicUrl = byId("panic-dest").value;
-      u.userBio = byId("user-bio").value.trim(); u.botName = byId("bot-name-input").value.trim() || "ChatBot";
-      u.mode = byId("bot-mode").value; u.customBio = byId("custom-bio").value.trim();
+      u.userBio = byId("user-bio").value.trim();
+      u.botName = byId("bot-name-input").value.trim() || "ChatBot";
+      u.mode = byId("bot-mode").value;
+      u.customBio = byId("custom-bio").value.trim();
       if (byId("new-password").value) u.password = byId("new-password").value;
-      saveProfile(u); byId("header-bot-name").textContent = u.botName;
+      saveProfile(u);
+      byId("header-bot-name").textContent = u.botName;
       byId("account-msg").textContent = 'Saved! Bot is now "' + u.botName + '".';
       setTimeout(() => { byId("account-modal").style.display = "none"; }, 800);
     };
@@ -517,7 +504,7 @@
 
     window.getProfile = getProfile; window.saveProfile = saveProfile; window.addBubble = addBubble; window.renderMessageContent = renderMessageContent;
     const autoUser = localStorage.getItem("ai_current_user");
-    if (autoUser && getUsers()[autoUser]) openWorkspace(autoUser, false);
+    if (autoUser && getUsers()[autoUser]) openWorkspace(autoUser);
   </script>
 
   <script type="module">
@@ -567,3 +554,4 @@
   </script>
 </body>
 </html>
+
