@@ -244,21 +244,19 @@
   </div>
 
   <script>
-    const \$ = (id) => document.getElementById(id);
+    const el = (id) => document.getElementById(id);
     const store = { users: {}, current: null };
     let currentUser = null, isGuest = false, currentExpr = "", useDegrees = true, lastEscTime = 0;
     let guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", chats: [] };
 
     function triggerPanic() {
-      window.location.replace("https://google.com");
+      window.location.replace("https://play.stmath.com/raft/id/2.4.12/#/student-sign-in");
     }
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         const now = Date.now();
-        if (now - lastEscTime < 500) {
-          triggerPanic();
-        }
+        if (now - lastEscTime < 500) triggerPanic();
         lastEscTime = now;
       }
     });
@@ -282,38 +280,38 @@
     };
 
     function toggleAuthUI(signUp) {
-      \$("auth-msg").textContent = "";
-      \$("auth-title").textContent = signUp ? "Create Account" : "Log In";
-      \$("auth-subtitle").textContent = signUp ? "Sign up to save your chats & customize ChatBot" : "Sign in to access your saved chats & custom AI";
-      \$("login-submit-btn").classList.toggle("hidden", signUp);
-      \$("switch-to-signup-btn").classList.toggle("hidden", signUp);
-      \$("signup-submit-btn").classList.toggle("hidden", !signUp);
-      \$("switch-to-login-btn").classList.toggle("hidden", !signUp);
+      el("auth-msg").textContent = "";
+      el("auth-title").textContent = signUp ? "Create Account" : "Log In";
+      el("auth-subtitle").textContent = signUp ? "Sign up to save your chats & customize ChatBot" : "Sign in to access your saved chats & custom AI";
+      el("login-submit-btn").classList.toggle("hidden", signUp);
+      el("switch-to-signup-btn").classList.toggle("hidden", signUp);
+      el("signup-submit-btn").classList.toggle("hidden", !signUp);
+      el("switch-to-login-btn").classList.toggle("hidden", !signUp);
     }
 
     function openWorkspace(name, guest) {
       isGuest = guest;
       currentUser = name;
       const p = getProfile();
-      \$("auth-screen").style.display = "none";
-      \$("workspace").style.display = "flex";
-      \$("session-label").textContent = guest ? "Mode:" : "Signed in as";
-      \$("header-username").textContent = guest ? "Guest (Not Saved)" : name;
-      \$("header-bot-name").textContent = p.botName || "ChatBot";
-      \$("logout-label").textContent = guest ? "Exit" : "Log Out";
+      el("auth-screen").style.display = "none";
+      el("workspace").style.display = "flex";
+      el("session-label").textContent = guest ? "Mode:" : "Signed in as";
+      el("header-username").textContent = guest ? "Guest (Not Saved)" : name;
+      el("header-bot-name").textContent = p.botName || "ChatBot";
+      el("logout-label").textContent = guest ? "Exit" : "Log Out";
       renderChats();
       if (window.startAIModel) window.startAIModel();
     }
 
     function handleAuth(isSignUp) {
-      const name = ("username").value.trim(), pass = ("password").value, users = getUsers();
-      if (!name || !pass) { \$("auth-msg").textContent = "Please enter both a name and password."; return; }
+      const name = el("username").value.trim(), pass = el("password").value, users = getUsers();
+      if (!name || !pass) { el("auth-msg").textContent = "Please enter both a name and password."; return; }
       if (isSignUp) {
-        if (users[name]) { \$("auth-msg").textContent = "Name already taken. Click Back to Log In."; return; }
+        if (users[name]) { el("auth-msg").textContent = "Name already taken. Click Back to Log In."; return; }
         users[name] = { password: pass, userBio: "", botName: "ChatBot", mode: "balanced", customBio: "", chats: [] };
         saveUsers(users);
       } else {
-        if (!users[name] || users[name].password !== pass) { \$("auth-msg").textContent = "Wrong name or password."; return; }
+        if (!users[name] || users[name].password !== pass) { el("auth-msg").textContent = "Wrong name or password."; return; }
       }
       setSavedUser(name);
       openWorkspace(name, false);
@@ -347,13 +345,13 @@
       const d = document.createElement("div");
       d.className = "msg " + (role === "user" ? "user" : "bot");
       role === "user" ? (d.textContent = text) : renderMessageContent(d, text);
-      \$("chat").appendChild(d);
-      ("chat").scrollTop = ("chat").scrollHeight;
+      el("chat").appendChild(d);
+      el("chat").scrollTop = el("chat").scrollHeight;
       return d;
     }
 
     function renderChats() {
-      \$("chat").innerHTML = "";
+      el("chat").innerHTML = "";
       const p = getProfile(), saved = p.chats || [];
       if (!saved.length) {
         addBubble(isGuest
@@ -366,7 +364,7 @@
 
     function safeEvalMath(raw) {
       try {
-        const openM = raw.match(//g), closeM = raw.match(//g);
+        const openM = raw.match(/\(/g), closeM = raw.match(/\)/g);
         const open = openM ? openM.length : 0, close = closeM ? closeM.length : 0;
         let expr = raw + ")".repeat(Math.max(0, open - close));
         expr = expr
@@ -395,7 +393,7 @@
       if (/joke|funny|pun|laugh/.test(low)) return jokes[Math.floor(Math.random() * jokes.length)];
       if (low.includes("python")) return "```python\ndef greet(name):\n    return f\"Hello, {name}! 2 + 2 = {2 + 2}\"\n\nprint(greet(\"" + currentUser + "\"))\n```";
       if (low.includes("html")) return "```html\n<!DOCTYPE html>\n<html>\n<body>\n  <h1>Hello, " + currentUser + "!</h1>\n</body>\n</html>\n```";
-      if (/javascript|\bjs\b|code/.test(low)) return "```javascript\nconst sum = (arr) => arr.reduce((a, b) => a + b, 0);\nconsole.log(sum([10, 20, 30]));\n```";
+      if (/javascript|\bjs\b|code/.test(low)) return "```javascript\nconst sum = (arr) => arr.reduce((a, b) => a + b, 0);\nconsole.log(sum([1, 2, 3, 4]));\n```";
       const clean = prompt.replace(/can you check and explain this scientific calculation \((degrees|radians)\):|what is|calculate|solve|=|\?/gi, "").trim();
       if (/[0-9]/.test(clean) && /[+\-*/^%√π()]|sin|cos|tan|log|ln/.test(clean)) {
         const ans = safeEvalMath(clean);
@@ -411,7 +409,7 @@
     };
 
     let gameLoop = null;
-    const canvas = $("arcade-canvas"), ctx = canvas.getContext("2d");
+    const canvas = el("arcade-canvas"), ctx = canvas.getContext("2d");
 
     function stopArcade() {
       if (gameLoop) { clearInterval(gameLoop); gameLoop = null; }
@@ -437,7 +435,7 @@
         if (e.key === "ArrowUp") { const r = rot(cur); if (!hit(px, py, r)) cur = r; }
       };
 
-      $("arcade-info").textContent = "Arrows: Move / Rotate • Score: 0";
+      el("arcade-info").textContent = "Arrows: Move / Rotate • Score: 0";
       gameLoop = setInterval(() => {
         if (!hit(px, py + 1, cur)) { py++; }
         else {
@@ -446,8 +444,8 @@
             if (board[y].every(Boolean)) { board.splice(y, 1); board.unshift(Array(cols).fill(0)); score += 100; y++; }
           }
           idx = Math.floor(Math.random() * shapes.length); cur = shapes[idx]; col = colors[idx]; px = 3; py = 0;
-          if (hit(px, py, cur)) { $("arcade-info").textContent = "Game Over! Score: " + score; stopArcade(); return; }
-          $("arcade-info").textContent = "Arrows: Move / Rotate • Score: " + score;
+          if (hit(px, py, cur)) { el("arcade-info").textContent = "Game Over! Score: " + score; stopArcade(); return; }
+          el("arcade-info").textContent = "Arrows: Move / Rotate • Score: " + score;
         }
         ctx.fillStyle = "#090d16"; ctx.fillRect(0, 0, 320, 360);
         ctx.strokeStyle = "#334155"; ctx.strokeRect(ox, 0, cols * sz, rows * sz);
@@ -464,7 +462,7 @@
         if (e.key === "ArrowUp") py = Math.max(0, py - 24);
         if (e.key === "ArrowDown") py = Math.min(290, py + 24);
       };
-      $("arcade-info").textContent = "Mouse or Up/Down Arrows • You 0 : 0 AI";
+      el("arcade-info").textContent = "Mouse or Up/Down Arrows • You 0 : 0 AI";
       gameLoop = setInterval(() => {
         bx += vx; by += vy;
         if (by <= 6 || by >= 354) vy = -vy;
@@ -473,7 +471,7 @@
         if (bx >= 298 && by >= ay && by <= ay + 70) vx = -Math.abs(vx);
         if (bx < 0) { aScore++; bx = 160; by = 180; vx = 3.5; }
         if (bx > 320) { pScore++; bx = 160; by = 180; vx = -3.5; }
-        $("arcade-info").textContent = `Mouse or Up/Down Arrows • You ${pScore} : ${aScore} AI`;
+        el("arcade-info").textContent = `Mouse or Up/Down Arrows • You ${pScore} : ${aScore} AI`;
         ctx.fillStyle = "#090d16"; ctx.fillRect(0, 0, 320, 360);
         ctx.fillStyle = "#38bdf8"; ctx.fillRect(10, py, 10, 70);
         ctx.fillStyle = "#f87171"; ctx.fillRect(300, ay, 10, 70);
@@ -491,7 +489,7 @@
         if (e.key === "ArrowLeft") padX = Math.max(0, padX - 26);
         if (e.key === "ArrowRight") padX = Math.min(240, padX + 26);
       };
-      $("arcade-info").textContent = "Mouse or Left/Right Arrows • Score: 0";
+      el("arcade-info").textContent = "Mouse or Left/Right Arrows • Score: 0";
       gameLoop = setInterval(() => {
         bx += vx; by += vy;
         if (bx <= 6 || bx >= 314) vx = -vx;
@@ -500,11 +498,11 @@
         bricks.forEach((b) => {
           if (b.alive && bx >= b.x && bx <= b.x + 44 && by >= b.y && by <= b.y + 16) {
             b.alive = false; vy = -vy; score += 10;
-            $("arcade-info").textContent = "Mouse or Left/Right Arrows • Score: " + score;
+            el("arcade-info").textContent = "Mouse or Left/Right Arrows • Score: " + score;
           }
         });
-        if (bricks.every((b) => !b.alive)) { $("arcade-info").textContent = "You Cleared All Bricks! Score: " + score; stopArcade(); return; }
-        if (by > 360) { $("arcade-info").textContent = "Game Over! Score: " + score; stopArcade(); return; }
+        if (bricks.every((b) => !b.alive)) { el("arcade-info").textContent = "You Cleared All Bricks! Score: " + score; stopArcade(); return; }
+        if (by > 360) { el("arcade-info").textContent = "Game Over! Score: " + score; stopArcade(); return; }
         ctx.fillStyle = "#090d16"; ctx.fillRect(0, 0, 320, 360);
         bricks.forEach((b, i) => { if (b.alive) { ctx.fillStyle = ["#f43f5e", "#f97316", "#eab308", "#22c55e"][Math.floor(i / 6)]; ctx.fillRect(b.x, b.y, 44, 16); } });
         ctx.fillStyle = "#38bdf8"; ctx.fillRect(padX, 338, 80, 10);
@@ -512,9 +510,9 @@
       }, 16);
     }
 
-    $("panic-btn").onclick = triggerPanic;
-    $("arcade-side-btn").onclick = () => { $("arcade-modal").style.display = "flex"; };
-    $("close-arcade-btn").onclick = () => { stopArcade(); $("arcade-modal").style.display = "none"; };
+    el("panic-btn").onclick = triggerPanic;
+    el("arcade-side-btn").onclick = () => { el("arcade-modal").style.display = "flex"; };
+    el("close-arcade-btn").onclick = () => { stopArcade(); el("arcade-modal").style.display = "none"; };
     document.querySelector(".arcade-btns").onclick = (e) => {
       const btn = e.target.closest("button");
       if (!btn) return;
@@ -525,86 +523,91 @@
       if (btn.dataset.game === "breakout") startBreakout();
     };
 
-    $("switch-to-signup-btn").onclick = () => toggleAuthUI(true);
-    $("switch-to-login-btn").onclick = () => toggleAuthUI(false);
-    $("signup-submit-btn").onclick = () => handleAuth(true);
-    $("login-submit-btn").onclick = () => handleAuth(false);
-    $("guest-mode-btn").onclick = () => { guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", chats: [] }; openWorkspace("Guest", true); };
-    $("password").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); handleAuth(!$("signup-submit-btn").classList.contains("hidden")); } };
+    el("switch-to-signup-btn").onclick = () => toggleAuthUI(true);
+    el("switch-to-login-btn").onclick = () => toggleAuthUI(false);
+    el("signup-submit-btn").onclick = () => handleAuth(true);
+    el("login-submit-btn").onclick = () => handleAuth(false);
+    el("guest-mode-btn").onclick = () => { guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", chats: [] }; openWorkspace("Guest", true); };
+    el("password").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); handleAuth(!el("signup-submit-btn").classList.contains("hidden")); } };
 
-    $("logout-btn").onclick = () => {
+    el("logout-btn").onclick = () => {
       isGuest = false; currentUser = null; setSavedUser(null);
-      $("username").value = ""; $("password").value = "";
-      $("account-modal").style.display = "none"; $("workspace").style.display = "none"; $("auth-screen").style.display = "block";
+      el("username").value = ""; el("password").value = "";
+      el("account-modal").style.display = "none"; el("workspace").style.display = "none"; el("auth-screen").style.display = "block";
       toggleAuthUI(false);
     };
-    $("guest-to-signup-btn").onclick = () => { $("logout-btn").click(); toggleAuthUI(true); };
-    $("clear-chat-btn").onclick = () => { const p = getProfile(); p.chats = []; saveProfile(p); renderChats(); };
+    el("guest-to-signup-btn").onclick = () => { el("logout-btn").click(); toggleAuthUI(true); };
+    el("clear-chat-btn").onclick = () => { const p = getProfile(); p.chats = []; saveProfile(p); renderChats(); };
 
-    $("account-side-btn").onclick = () => {
-      $("guest-modal-view").classList.toggle("hidden", !isGuest);
-      $("user-modal-view").classList.toggle("hidden", isGuest);
+    el("account-side-btn").onclick = () => {
+      el("guest-modal-view").classList.toggle("hidden", !isGuest);
+      el("user-modal-view").classList.toggle("hidden", isGuest);
       if (!isGuest) {
         const u = getProfile();
-        $("acc-username").textContent = currentUser;
-        $("acc-msg-count").textContent = (u.chats || []).length;
-        $("user-bio").value = u.userBio || "";
-        $("bot-name-input").value = u.botName || "ChatBot";
-        $("bot-mode").value = u.mode || "balanced";
-        $("custom-bio").value = u.customBio || "";
-        $("new-password").value = "";
-        $("account-msg").textContent = "";
+        el("acc-username").textContent = currentUser;
+        el("acc-msg-count").textContent = (u.chats || []).length;
+        el("user-bio").value = u.userBio || "";
+        el("bot-name-input").value = u.botName || "ChatBot";
+        el("bot-mode").value = u.mode || "balanced";
+        el("custom-bio").value = u.customBio || "";
+        el("new-password").value = "";
+        el("account-msg").textContent = "";
       }
-      $("account-modal").style.display = "flex";
+      el("account-modal").style.display = "flex";
     };
-    $("close-account-btn").onclick = () => { $("account-modal").style.display = "none"; };
+    el("close-account-btn").onclick = () => { el("account-modal").style.display = "none"; };
 
-    $("account-form").onsubmit = (e) => {
+    el("account-form").onsubmit = (e) => {
       e.preventDefault();
       if (isGuest) return;
       const u = getProfile();
-      u.userBio = $("user-bio").value.trim();
-      u.botName = $("bot-name-input").value.trim() || "ChatBot";
-      u.mode = $("bot-mode").value;
-      u.customBio = $("custom-bio").value.trim();
-      if ($("new-password").value) u.password = $("new-password").value;
+      u.userBio = el("user-bio").value.trim();
+      u.botName = el("bot-name-input").value.trim() || "ChatBot";
+      u.mode = el("bot-mode").value;
+      u.customBio = el("custom-bio").value.trim();
+      if (el("new-password").value) u.password = el("new-password").value;
       saveProfile(u);
-      $("header-bot-name").textContent = u.botName;
-      $("account-msg").textContent = `Saved! Bot is now "${u.botName}".`;
-      setTimeout(() => { $("account-modal").style.display = "none"; }, 800);
+      el("header-bot-name").textContent = u.botName;
+      el("account-msg").textContent = `Saved! Bot is now "${u.botName}".`;
+      setTimeout(() => { el("account-modal").style.display = "none"; }, 800);
     };
 
-    $("deg-toggle").onclick = () => { useDegrees = !useDegrees; $("deg-toggle").textContent = useDegrees ? "DEG" : "RAD"; };
-    $("calc-grid").onclick = (e) => {
+    el("deg-toggle").onclick = () => { useDegrees = !useDegrees; el("deg-toggle").textContent = useDegrees ? "DEG" : "RAD"; };
+    el("calc-grid").onclick = (e) => {
       const btn = e.target.closest("button");
       if (!btn) return;
       const v = btn.dataset.val;
-      if (v === "C") { currentExpr = ""; $("calc-expr").textContent = ""; $("calc-screen").value = "0"; }
+      if (v === "C") { currentExpr = ""; el("calc-expr").textContent = ""; el("calc-screen").value = "0"; }
       else if (v === "DEL") {
         const m = currentExpr.match(/(sin\(|cos\(|tan\(|log\(|ln\(|√\()$/);
         currentExpr = currentExpr.slice(0, -(m ? m[0].length : 1));
-        $("calc-screen").value = currentExpr || "0";
+        el("calc-screen").value = currentExpr || "0";
       } else {
-        if ($("calc-screen").value === "Error") currentExpr = "";
-        currentExpr += v; $("calc-screen").value = currentExpr;
+        if (el("calc-screen").value === "Error") currentExpr = "";
+        currentExpr += v; el("calc-screen").value = currentExpr;
       }
     };
-    $("calc-equals-bar").onclick = () => {
+    el("calc-equals-bar").onclick = () => {
       if (!currentExpr) return;
       const ans = safeEvalMath(currentExpr);
-      $("calc-expr").textContent = currentExpr + " =";
-      $("calc-screen").value = ans;
+      el("calc-expr").textContent = currentExpr + " =";
+      el("calc-screen").value = ans;
       currentExpr = ans === "Error" ? "" : ans;
     };
-    $("toggle-calc-btn").onclick = () => {
-      const p = $("calc-panel");
+    el("toggle-calc-btn").onclick = () => {
+      const p = el("calc-panel");
       window.innerWidth <= 860 ? p.classList.toggle("mobile-show") : (p.style.display = p.style.display === "none" ? "flex" : "none");
     };
-    $("send-calc-to-chat").onclick = () => {
-      const expr = $("calc-expr").textContent ? `${$("calc-expr").textContent} ${$("calc-screen").value}` : $("calc-screen").value;
-      $("chat-input").value = `Can you check and explain this scientific calculation (${useDegrees ? "degrees" : "radians"}): ${expr}`;
-      $("chat-input").focus();
+    el("send-calc-to-chat").onclick = () => {
+      const expr = el("calc-expr").textContent ? `${el("calc-expr").textContent} ${el("calc-screen").value}` : el("calc-screen").value;
+      el("chat-input").value = `Can you check and explain this scientific calculation (${useDegrees ? "degrees" : "radians"}): ${expr}`;
+      el("chat-input").focus();
     };
+
+    window.getProfile = getProfile;
+    window.saveProfile = saveProfile;
+    window.addBubble = addBubble;
+    window.renderMessageContent = renderMessageContent;
 
     const autoUser = localStorage.getItem("ai_current_user");
     if (autoUser && getUsers()[autoUser]) openWorkspace(autoUser, false);
@@ -630,7 +633,7 @@
       } finally { loading = false; }
     };
 
-    if (window.currentUser) window.startAIModel();
+    if (window.getProfile && window.getProfile()) window.startAIModel();
 
     document.getElementById("chat-form").onsubmit = async (e) => {
       e.preventDefault();
