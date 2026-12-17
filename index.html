@@ -5,99 +5,625 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChatBot — Code, Scientific Math & Jokes</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0b1120; color: #f8fafc; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
 
-    .card { width: 100%; max-width: 420px; background: #1e293b; padding: 26px; border-radius: 16px; border: 1px solid #334155; box-shadow: 0 12px 30px rgba(0,0,0,0.5); max-height: 92vh; overflow-y: auto; }
-    .card h2 { margin: 0 0 6px; text-align: center; }
-    .card p { margin: 0 0 18px; text-align: center; color: #94a3b8; font-size: 0.9rem; }
-    .card input, .card select, .card textarea { width: 100%; padding: 10px 12px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 0.92rem; }
-    .card input:focus, .card select:focus, .card textarea:focus { outline: none; border-color: #3b82f6; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0b1120;
+      color: #f8fafc;
+      overflow: hidden;
+    }
 
-    .btn-primary { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 10px; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-green { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #16a34a; color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 10px; }
-    .btn-green:hover { background: #15803d; }
-    .btn-secondary { width: 100%; padding: 10px; border: 1px solid #475569; border-radius: 8px; background: #0f172a; color: #cbd5e1; font-weight: 600; font-size: 0.92rem; cursor: pointer; margin-bottom: 10px; }
-    .btn-secondary:hover { background: #334155; color: #fff; }
-    .btn-guest { width: 100%; padding: 10px; border: 1px dashed #64748b; border-radius: 8px; background: transparent; color: #94a3b8; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
-    .btn-guest:hover { background: #0f172a; color: #f8fafc; border-color: #94a3b8; }
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
 
-    .msg-status { font-size: 0.85rem; text-align: center; margin-bottom: 10px; min-height: 18px; }
-    .err { color: #f87171; }
-    .ok { color: #4ade80; }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 92vh;
+      padding: 28px;
+      overflow-y: auto;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
 
-    .workspace { display: none; width: 100%; max-width: 1240px; height: 96vh; background: #1e293b; border-radius: 16px; border: 1px solid #334155; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.5); }
+    .card h2 {
+      margin: 0 0 6px;
+      text-align: center;
+    }
 
-    .side-rail { width: 74px; background: #090d16; border-right: 1px solid #334155; display: flex; flex-direction: column; align-items: center; padding: 16px 8px; gap: 14px; }
-    .rail-btn { width: 56px; padding: 10px 4px; border-radius: 12px; border: 1px solid transparent; background: #1e293b; color: #cbd5e1; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 600; transition: 0.15s; }
-    .rail-btn:hover { background: #334155; color: #fff; border-color: #475569; }
-    .rail-btn span.icon { font-size: 1.3rem; }
-    .rail-spacer { flex: 1; }
-    .rail-danger { background: #450a0a; color: #fca5a5; }
-    .rail-danger:hover { background: #7f1d1d; color: #fff; }
+    .card p {
+      margin: 0 0 18px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
 
-    .chat-section { flex: 1; display: flex; flex-direction: column; min-width: 0; background: #1e293b; }
-    header { padding: 14px 20px; background: #0f172a; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    header h1 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
-    #ai-status { font-size: 0.8rem; color: #38bdf8; display: block; margin-top: 2px; }
+    .card input,
+    .card select,
+    .card textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
 
-    #chat { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-    .msg { max-width: 85%; padding: 12px 16px; border-radius: 14px; line-height: 1.55; word-wrap: break-word; font-size: 0.95rem; }
-    .user { align-self: flex-end; background: #2563eb; color: #fff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
-    .bot { align-self: flex-start; background: #334155; color: #f1f5f9; border-bottom-left-radius: 4px; }
-    .bot-text { white-space: pre-wrap; }
+    .card input:focus,
+    .card select:focus,
+    .card textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
 
-    .code-wrapper { margin: 10px 0; background: #090d16; border: 1px solid #475569; border-radius: 10px; overflow: hidden; }
-    .code-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #172033; border-bottom: 1px solid #334155; font-size: 0.78rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
-    .copy-btn { background: #2563eb; color: #fff; border: none; border-radius: 5px; padding: 4px 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
-    .copy-btn:hover { background: #1d4ed8; }
-    .copy-btn.copied { background: #16a34a; }
-    .code-wrapper pre { margin: 0; padding: 12px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; color: #e2e8f0; line-height: 1.45; }
+    .btn-primary,
+    .btn-green,
+    .btn-secondary,
+    .btn-guest {
+      width: 100%;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-    form#chat-form { display: flex; gap: 10px; padding: 14px 16px; background: #0f172a; border-top: 1px solid #334155; }
-    #chat-input { flex: 1; padding: 12px 14px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 1rem; outline: none; }
-    #chat-input:focus { border-color: #3b82f6; }
-    #send-btn { padding: 12px 22px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
-    #send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      padding: 12px;
+      margin-bottom: 10px;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 1rem;
+    }
 
-    .calc-panel { width: 330px; background: #0f172a; border-left: 1px solid #334155; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
-    .calc-title { font-size: 0.88rem; font-weight: 700; color: #94a3b8; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .deg-btn { background: #1e293b; color: #38bdf8; border: 1px solid #334155; border-radius: 6px; padding: 3px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-    .deg-btn:hover { background: #334155; }
-    .calc-display { background: #090d16; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; text-align: right; }
-    #calc-expr { font-size: 0.78rem; color: #64748b; min-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    #calc-screen { width: 100%; background: transparent; border: none; color: #f8fafc; font-size: 1.45rem; font-weight: 700; text-align: right; outline: none; font-family: ui-monospace, monospace; }
-    .calc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; flex: 1; }
-    .calc-btn { border: none; border-radius: 8px; background: #1e293b; color: #f8fafc; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: 0.1s; padding: 8px 2px; }
-    .calc-btn:hover { background: #334155; }
-    .calc-btn:active { transform: scale(0.95); }
-    .calc-sci { background: #172033; color: #a5b4fc; font-size: 0.82rem; }
-    .calc-sci:hover { background: #263352; color: #fff; }
-    .calc-op { background: #1e3a8a; color: #93c5fd; }
-    .calc-op:hover { background: #1d4ed8; color: #fff; }
-    .calc-clear { background: #7f1d1d; color: #fecaca; }
-    .calc-clear:hover { background: #991b1b; }
-    .calc-eq { background: #16a34a; color: #fff; }
-    .calc-eq:hover { background: #15803d; }
-    .calc-ask-btn { margin-top: 10px; width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #38bdf8; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    .calc-ask-btn:hover { background: #334155; }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
 
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); justify-content: center; align-items: center; padding: 16px; z-index: 50; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .modal-header h3 { margin: 0; }
-    .close-btn { background: none; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer; line-height: 1; }
-    .close-btn:hover { color: #fff; }
-    label { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px; font-weight: 600; }
-    .account-stats { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.85rem; display: flex; justify-content: space-between; }
-    .guest-notice { background: #172033; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin-bottom: 14px; font-size: 0.86rem; color: #cbd5e1; line-height: 1.5; }
+    .btn-green {
+      padding: 12px;
+      margin-bottom: 10px;
+      border: none;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .btn-green:hover {
+      background: #15803d;
+    }
+
+    .btn-secondary {
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    .btn-guest {
+      padding: 10px;
+      border: 1px dashed #64748b;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .btn-guest:hover {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .msg-status {
+      min-height: 18px;
+      margin-bottom: 10px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .err {
+      color: #f87171;
+    }
+
+    .ok {
+      color: #4ade80;
+    }
+
+    .workspace {
+      display: none;
+      width: 100%;
+      max-width: 1240px;
+      height: 96vh;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    .side-rail {
+      width: 74px;
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      background: #090d16;
+      border-right: 1px solid #334155;
+    }
+
+    .rail-btn {
+      width: 56px;
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .rail-btn:hover {
+      background: #334155;
+      color: #ffffff;
+      border-color: #475569;
+    }
+
+    .rail-btn span.icon {
+      font-size: 1.3rem;
+    }
+
+    .rail-spacer {
+      flex: 1;
+    }
+
+    .rail-danger {
+      background: #450a0a;
+      color: #fca5a5;
+    }
+
+    .rail-danger:hover {
+      background: #7f1d1d;
+      color: #ffffff;
+    }
+
+    .chat-section {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: #1e293b;
+    }
+
+    header {
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+    }
+
+    header h1 {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+    }
+
+    #ai-status {
+      display: block;
+      margin-top: 2px;
+      color: #38bdf8;
+      font-size: 0.8rem;
+    }
+
+    .header-user {
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+
+    .header-user strong {
+      color: #f8fafc;
+    }
+
+    #chat {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      word-wrap: break-word;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: #2563eb;
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+      white-space: pre-wrap;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: #334155;
+      color: #f1f5f9;
+      border-bottom-left-radius: 4px;
+    }
+
+    .bot-text {
+      white-space: pre-wrap;
+    }
+
+    .code-wrapper {
+      margin: 10px 0;
+      background: #090d16;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .code-header {
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #172033;
+      border-bottom: 1px solid #334155;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .copy-btn {
+      padding: 4px 10px;
+      border: none;
+      border-radius: 5px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .copy-btn.copied {
+      background: #16a34a;
+    }
+
+    .code-wrapper pre {
+      margin: 0;
+      padding: 12px;
+      overflow-x: auto;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    form#chat-form {
+      padding: 14px 16px;
+      display: flex;
+      gap: 10px;
+      background: #0f172a;
+      border-top: 1px solid #334155;
+    }
+
+    #chat-input {
+      flex: 1;
+      padding: 12px 14px;
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    #chat-input:focus {
+      border-color: #3b82f6;
+    }
+
+    #send-btn {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .calc-panel {
+      width: 330px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #0f172a;
+      border-left: 1px solid #334155;
+    }
+
+    .calc-title {
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .deg-btn {
+      padding: 3px 8px;
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .deg-btn:hover {
+      background: #334155;
+    }
+
+    .calc-display {
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      text-align: right;
+      background: #090d16;
+      border: 1px solid #334155;
+      border-radius: 10px;
+    }
+
+    #calc-expr {
+      min-height: 16px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #64748b;
+      font-size: 0.78rem;
+    }
+
+    #calc-screen {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #f8fafc;
+      text-align: right;
+      font-family: ui-monospace, monospace;
+      font-size: 1.45rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .calc-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .calc-btn {
+      padding: 8px 2px;
+      border: none;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .calc-btn:hover {
+      background: #334155;
+    }
+
+    .calc-btn:active {
+      transform: scale(0.95);
+    }
+
+    .calc-sci {
+      background: #172033;
+      color: #a5b4fc;
+      font-size: 0.82rem;
+    }
+
+    .calc-sci:hover {
+      background: #263352;
+      color: #ffffff;
+    }
+
+    .calc-op {
+      background: #1e3a8a;
+      color: #93c5fd;
+    }
+
+    .calc-op:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .calc-clear {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+
+    .calc-clear:hover {
+      background: #991b1b;
+    }
+
+    .calc-eq {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .calc-eq:hover {
+      background: #15803d;
+    }
+
+    .calc-eq-wide {
+      margin-top: 8px;
+      padding: 10px;
+      font-size: 1.15rem;
+    }
+
+    .calc-ask-btn {
+      width: 100%;
+      padding: 9px;
+      margin-top: 10px;
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .calc-ask-btn:hover {
+      background: #334155;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      padding: 16px;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header {
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+    }
+
+    .close-btn {
+      border: none;
+      background: none;
+      color: #94a3b8;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #ffffff;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .account-stats {
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+
+    .guest-notice {
+      padding: 12px;
+      margin-bottom: 14px;
+      background: #172033;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: #cbd5e1;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
 
     @media (max-width: 860px) {
-      .workspace { height: 100vh; border-radius: 0; flex-direction: column; }
-      .side-rail { width: 100%; flex-direction: row; padding: 8px 12px; border-right: none; border-bottom: 1px solid #334155; }
-      .calc-panel { display: none; width: 100%; height: 320px; border-left: none; border-top: 1px solid #334155; }
-      .calc-panel.mobile-show { display: flex; }
+      .workspace {
+        height: 100vh;
+        flex-direction: column;
+        border-radius: 0;
+      }
+
+      .side-rail {
+        width: 100%;
+        padding: 8px 12px;
+        flex-direction: row;
+        border-right: none;
+        border-bottom: 1px solid #334155;
+      }
+
+      .calc-panel {
+        display: none;
+        width: 100%;
+        height: 320px;
+        border-left: none;
+        border-top: 1px solid #334155;
+      }
+
+      .calc-panel.mobile-show {
+        display: flex;
+      }
     }
   </style>
 </head>
@@ -146,8 +672,8 @@
           <h1>🤖 <span id="header-bot-name">ChatBot</span></h1>
           <span id="ai-status">Initializing AI engine...</span>
         </div>
-        <div style="font-size:0.85rem; color:#94a3b8;">
-          <span id="session-label">Signed in as</span> <strong id="header-username" style="color:#f8fafc;"></strong>
+        <div class="header-user">
+          <span id="session-label">Signed in as</span> <strong id="header-username"></strong>
         </div>
       </header>
 
@@ -209,7 +735,7 @@
         <button type="button" class="calc-btn calc-op" data-val="+">+</button>
       </div>
 
-      <button type="button" id="calc-equals-bar" class="calc-btn calc-eq" style="margin-top:8px; padding:10px; font-size:1.15rem;">=</button>
+      <button type="button" id="calc-equals-bar" class="calc-btn calc-eq calc-eq-wide">=</button>
       <button type="button" id="send-calc-to-chat" class="calc-ask-btn">Ask Bot to Explain Calculation →</button>
     </aside>
   </div>
@@ -263,66 +789,20 @@
   </div>
 
   <script>
-    let memoryStore = { users: {}, current: null };
+    const memoryStore = {
+      users: {},
+      current: null
+    };
+
     let currentUser = null;
     let isGuest = false;
-    let guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", chats: [] };
-
-    function readStorage(key) {
-      try {
-        return localStorage.getItem(key);
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function writeStorage(key, val) {
-      try {
-        if (val === null) localStorage.removeItem(key);
-        else localStorage.setItem(key, val);
-      } catch (e) {}
-    }
-
-    function getUsers() {
-      try {
-        const raw = readStorage("ai_users");
-        if (raw) {
-          memoryStore.users = JSON.parse(raw);
-        }
-      } catch (e) {}
-      return memoryStore.users;
-    }
-
-    function saveUsers(users) {
-      memoryStore.users = users;
-      writeStorage("ai_users", JSON.stringify(users));
-    }
-
-    function getSavedCurrentUser() {
-      const saved = readStorage("ai_current_user");
-      if (saved) memoryStore.current = saved;
-      return memoryStore.current;
-    }
-
-    function setSavedCurrentUser(name) {
-      memoryStore.current = name;
-      writeStorage("ai_current_user", name);
-    }
-
-    function getActiveProfile() {
-      if (isGuest) return guestSession;
-      return getUsers()[currentUser];
-    }
-
-    function saveActiveProfile(profile) {
-      if (isGuest) {
-        guestSession = profile;
-        return;
-      }
-      const users = getUsers();
-      users[currentUser] = profile;
-      saveUsers(users);
-    }
+    let guestSession = {
+      botName: "ChatBot",
+      mode: "balanced",
+      userBio: "",
+      customBio: "",
+      chats: []
+    };
 
     const authScreen = document.getElementById("auth-screen");
     const workspace = document.getElementById("workspace");
@@ -348,6 +828,76 @@
     const guestModalView = document.getElementById("guest-modal-view");
     const userModalView = document.getElementById("user-modal-view");
 
+    const calcScreen = document.getElementById("calc-screen");
+    const calcExpr = document.getElementById("calc-expr");
+    const degToggle = document.getElementById("deg-toggle");
+
+    let currentExpr = "";
+    let useDegrees = true;
+
+    function readStorage(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        if (value === null) {
+          localStorage.removeItem(key);
+        } else {
+          localStorage.setItem(key, value);
+        }
+      } catch (e) {}
+    }
+
+    function getUsers() {
+      try {
+        const raw = readStorage("ai_users");
+        if (raw) {
+          memoryStore.users = JSON.parse(raw);
+        }
+      } catch (e) {}
+      return memoryStore.users;
+    }
+
+    function saveUsers(users) {
+      memoryStore.users = users;
+      writeStorage("ai_users", JSON.stringify(users));
+    }
+
+    function getSavedCurrentUser() {
+      const saved = readStorage("ai_current_user");
+      if (saved) {
+        memoryStore.current = saved;
+      }
+      return memoryStore.current;
+    }
+
+    function setSavedCurrentUser(name) {
+      memoryStore.current = name;
+      writeStorage("ai_current_user", name);
+    }
+
+    function getActiveProfile() {
+      if (isGuest) {
+        return guestSession;
+      }
+      return getUsers()[currentUser];
+    }
+
+    function saveActiveProfile(profile) {
+      if (isGuest) {
+        guestSession = profile;
+        return;
+      }
+      const users = getUsers();
+      users[currentUser] = profile;
+      saveUsers(users);
+    }
+
     function showSignUpScreen() {
       authMsg.textContent = "";
       authTitle.textContent = "Create Account";
@@ -368,9 +918,6 @@
       switchToSignupBtn.classList.remove("hidden");
     }
 
-    switchToSignupBtn.addEventListener("click", showSignUpScreen);
-    switchToLoginBtn.addEventListener("click", showLogInScreen);
-
     function handleSignUp() {
       const name = document.getElementById("username").value.trim();
       const pass = document.getElementById("password").value;
@@ -380,10 +927,12 @@
         authMsg.textContent = "Please enter both a name and password.";
         return;
       }
+
       if (users[name]) {
         authMsg.textContent = "That name is already taken. Click Back to Log In.";
         return;
       }
+
       users[name] = {
         password: pass,
         userBio: "",
@@ -392,6 +941,7 @@
         customBio: "",
         chats: []
       };
+
       saveUsers(users);
       loginUser(name);
     }
@@ -405,52 +955,29 @@
         authMsg.textContent = "Please enter both a name and password.";
         return;
       }
+
       if (!users[name] || users[name].password !== pass) {
         authMsg.textContent = "Wrong name or password.";
         return;
       }
-      if (!users[name].botName) users[name].botName = "ChatBot";
-      if (users[name].userBio === undefined) users[name].userBio = "";
+
+      if (!users[name].botName) {
+        users[name].botName = "ChatBot";
+      }
+
+      if (users[name].userBio === undefined) {
+        users[name].userBio = "";
+      }
+
       saveUsers(users);
       loginUser(name);
     }
-
-    function enterGuestMode() {
-      isGuest = true;
-      currentUser = "Guest";
-      guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", chats: [] };
-      setSavedCurrentUser(null);
-
-      authScreen.style.display = "none";
-      workspace.style.display = "flex";
-      sessionLabel.textContent = "Mode:";
-      headerUsername.textContent = "Guest (Not Saved)";
-      headerBotName.textContent = "ChatBot";
-      logoutLabel.textContent = "Exit";
-
-      renderSavedChats();
-      if (window.startAIModel) window.startAIModel();
-    }
-
-    signupSubmitBtn.addEventListener("click", handleSignUp);
-    loginSubmitBtn.addEventListener("click", handleLogIn);
-    guestModeBtn.addEventListener("click", enterGuestMode);
-
-    document.getElementById("password").addEventListener("keydown", function(e) {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        if (!signupSubmitBtn.classList.contains("hidden")) {
-          handleSignUp();
-        } else {
-          handleLogIn();
-        }
-      }
-    });
 
     function loginUser(name) {
       isGuest = false;
       currentUser = name;
       setSavedCurrentUser(name);
+
       const user = getUsers()[name];
 
       authScreen.style.display = "none";
@@ -461,98 +988,77 @@
       logoutLabel.textContent = "Log Out";
 
       renderSavedChats();
-      if (window.startAIModel) window.startAIModel();
+
+      if (window.startAIModel) {
+        window.startAIModel();
+      }
+    }
+
+    function enterGuestMode() {
+      isGuest = true;
+      currentUser = "Guest";
+      guestSession = {
+        botName: "ChatBot",
+        mode: "balanced",
+        userBio: "",
+        customBio: "",
+        chats: []
+      };
+      setSavedCurrentUser(null);
+
+      authScreen.style.display = "none";
+      workspace.style.display = "flex";
+      sessionLabel.textContent = "Mode:";
+      headerUsername.textContent = "Guest (Not Saved)";
+      headerBotName.textContent = "ChatBot";
+      logoutLabel.textContent = "Exit";
+
+      renderSavedChats();
+
+      if (window.startAIModel) {
+        window.startAIModel();
+      }
     }
 
     function exitToAuth(openSignUp) {
       isGuest = false;
       currentUser = null;
-      guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", chats: [] };
+      guestSession = {
+        botName: "ChatBot",
+        mode: "balanced",
+        userBio: "",
+        customBio: "",
+        chats: []
+      };
       setSavedCurrentUser(null);
+
       document.getElementById("username").value = "";
       document.getElementById("password").value = "";
       authMsg.textContent = "";
       accountModal.style.display = "none";
       workspace.style.display = "none";
       authScreen.style.display = "block";
-      if (openSignUp) showSignUpScreen();
-      else showLogInScreen();
-    }
 
-    document.getElementById("logout-btn").addEventListener("click", function() {
-      exitToAuth(false);
-    });
-
-    document.getElementById("guest-to-signup-btn").addEventListener("click", function() {
-      exitToAuth(true);
-    });
-
-    document.getElementById("clear-chat-btn").addEventListener("click", function() {
-      if (!currentUser) return;
-      const profile = getActiveProfile();
-      profile.chats = [];
-      saveActiveProfile(profile);
-      renderSavedChats();
-    });
-
-    document.getElementById("account-side-btn").addEventListener("click", function() {
-      if (!currentUser) return;
-      if (isGuest) {
-        guestModalView.classList.remove("hidden");
-        userModalView.classList.add("hidden");
+      if (openSignUp) {
+        showSignUpScreen();
       } else {
-        guestModalView.classList.add("hidden");
-        userModalView.classList.remove("hidden");
-        const user = getUsers()[currentUser];
-        document.getElementById("acc-username").textContent = currentUser;
-        document.getElementById("acc-msg-count").textContent = (user.chats || []).length;
-        document.getElementById("user-bio").value = user.userBio || "";
-        document.getElementById("bot-name-input").value = user.botName || "ChatBot";
-        document.getElementById("bot-mode").value = user.mode || "balanced";
-        document.getElementById("custom-bio").value = user.customBio || "";
-        document.getElementById("new-password").value = "";
-        accountMsg.textContent = "";
+        showLogInScreen();
       }
-      accountModal.style.display = "flex";
-    });
-
-    document.getElementById("close-account-btn").addEventListener("click", function() {
-      accountModal.style.display = "none";
-    });
-
-    accountForm.addEventListener("submit", function(e) {
-      e.preventDefault();
-      if (!currentUser || isGuest) return;
-      const users = getUsers();
-      const newBotName = document.getElementById("bot-name-input").value.trim() || "ChatBot";
-
-      users[currentUser].userBio = document.getElementById("user-bio").value.trim();
-      users[currentUser].botName = newBotName;
-      users[currentUser].mode = document.getElementById("bot-mode").value;
-      users[currentUser].customBio = document.getElementById("custom-bio").value.trim();
-
-      const newPass = document.getElementById("new-password").value;
-      if (newPass) {
-        users[currentUser].password = newPass;
-      }
-
-      saveUsers(users);
-      headerBotName.textContent = newBotName;
-      accountMsg.textContent = "Account saved! " + newBotName + " now uses your updated bio.";
-      setTimeout(function() { accountModal.style.display = "none"; }, 900);
-    });
+    }
 
     function renderMessageContent(container, text) {
       container.innerHTML = "";
       const parts = text.split(/(```[\s\S]*?```)/g);
 
-      parts.forEach(function(part) {
+      parts.forEach(function (part) {
         if (part.startsWith("```") && part.endsWith("```")) {
           const lines = part.slice(3, -3).split("\n");
           let lang = "code";
+
           if (lines.length > 1 && /^[a-zA-Z0-9+#-]+\$/.test(lines[0].trim())) {
             lang = lines.shift().trim();
           }
+
           const codeText = lines.join("\n").trim();
 
           const wrapper = document.createElement("div");
@@ -568,12 +1074,13 @@
           copyBtn.type = "button";
           copyBtn.className = "copy-btn";
           copyBtn.textContent = "Copy Code";
-          copyBtn.addEventListener("click", async function() {
+
+          copyBtn.addEventListener("click", async function () {
             try {
               await navigator.clipboard.writeText(codeText);
               copyBtn.textContent = "Copied!";
               copyBtn.classList.add("copied");
-              setTimeout(function() {
+              setTimeout(function () {
                 copyBtn.textContent = "Copy Code";
                 copyBtn.classList.remove("copied");
               }, 1600);
@@ -594,10 +1101,10 @@
           wrapper.appendChild(pre);
           container.appendChild(wrapper);
         } else if (part) {
-          const span = document.createElement("div");
-          span.className = "bot-text";
-          span.textContent = part;
-          container.appendChild(span);
+          const textDiv = document.createElement("div");
+          textDiv.className = "bot-text";
+          textDiv.textContent = part;
+          container.appendChild(textDiv);
         }
       });
     }
@@ -605,11 +1112,13 @@
     function addBubble(text, role) {
       const div = document.createElement("div");
       div.className = "msg " + (role === "user" ? "user" : "bot");
+
       if (role === "user") {
         div.textContent = text;
       } else {
         renderMessageContent(div, text);
       }
+
       chatBox.appendChild(div);
       chatBox.scrollTop = chatBox.scrollHeight;
       return div;
@@ -618,27 +1127,40 @@
     function renderSavedChats() {
       chatBox.innerHTML = "";
       const user = getActiveProfile();
-      const botName = (user && user.botName) ? user.botName : "ChatBot";
-      const saved = (user && user.chats) ? user.chats : [];
+      const botName = user && user.botName ? user.botName : "ChatBot";
+      const saved = user && user.chats ? user.chats : [];
 
       if (saved.length === 0) {
         if (isGuest) {
-          addBubble("Welcome, Guest! I'm ChatBot. Your messages in Guest Mode are not saved—ask me for math help, JavaScript/HTML/Python code, or a joke!", "assistant");
+          addBubble(
+            "Welcome, Guest! I'm ChatBot. Your messages in Guest Mode are not saved—ask me for math help, JavaScript/HTML/Python code, or a joke!",
+            "assistant"
+          );
         } else {
-          addBubble("Hi " + currentUser + "! I'm " + botName + ". Add a bio in your Account tab on the left so I can get to know you, or ask me for math help, JavaScript/HTML/Python code, or a joke!", "assistant");
+          addBubble(
+            "Hi " + currentUser + "! I'm " + botName + ". Add a bio in your Account tab on the left so I can get to know you, or ask me for math help, JavaScript/HTML/Python code, or a joke!",
+            "assistant"
+          );
         }
       } else {
-        saved.forEach(function(msg) { addBubble(msg.content, msg.role); });
+        saved.forEach(function (msg) {
+          addBubble(msg.content, msg.role);
+        });
       }
     }
 
     function buildSystemPrompt(user) {
       const botName = user.botName || "ChatBot";
-      const bioSection = (!isGuest && user.userBio)
+      const bioSection = !isGuest && user.userBio
         ? '\nAbout the user (' + currentUser + '): "' + user.userBio + '". Tailor your examples, tone, and jokes to fit who they are.'
         : "";
 
-      const baseSkills = "Your name is " + botName + ". You are talking to " + currentUser + "." + bioSection + "\nYou are an expert at:\n1. Math: Show clear step-by-step calculations and verify all numbers accurately.\n2. Coding: Always wrap JavaScript, HTML, and Python code inside triple backticks with the language name (e.g., ```python, ```html, ```javascript) so the user can copy it cleanly.\n3. Jokes: Tell clever, genuinely funny jokes and coding puns when asked.";
+      const baseSkills =
+        "Your name is " + botName + ". You are talking to " + currentUser + "." + bioSection +
+        "\nYou are an expert at:\n" +
+        "1. Math: Show clear step-by-step calculations and verify all numbers accurately.\n" +
+        "2. Coding: Always wrap JavaScript, HTML, and Python code inside triple backticks with the language name (e.g., ```python, ```html, ```javascript) so the user can copy it cleanly.\n" +
+        "3. Jokes: Tell clever, genuinely funny jokes and coding puns when asked.";
 
       let modeExtra = "";
       if (user.mode === "coder") {
@@ -647,27 +1169,22 @@
         modeExtra = " Be extra funny and include witty jokes or programming puns in your answers.";
       }
 
-      const custom = (!isGuest && user.customBio) ? "\nUser custom instruction: " + user.customBio : "";
+      const custom = !isGuest && user.customBio ? "\nUser custom instruction: " + user.customBio : "";
       return baseSkills + modeExtra + custom;
     }
 
-    const calcScreen = document.getElementById("calc-screen");
-    const calcExpr = document.getElementById("calc-expr");
-    const degToggle = document.getElementById("deg-toggle");
-    let currentExpr = "";
-    let useDegrees = true;
-
-    degToggle.addEventListener("click", function() {
-      useDegrees = !useDegrees;
-      degToggle.textContent = useDegrees ? "DEG" : "RAD";
-    });
-
     function factorial(n) {
-      if (n < 0 || !Number.isInteger(n)) return NaN;
-      if (n > 170) return Infinity;
-      let res = 1;
-      for (let i = 2; i <= n; i++) res *= i;
-      return res;
+      if (n < 0 || !Number.isInteger(n)) {
+        return NaN;
+      }
+      if (n > 170) {
+        return Infinity;
+      }
+      let result = 1;
+      for (let i = 2; i <= n; i++) {
+        result *= i;
+      }
+      return result;
     }
 
     function safeEvalMath(rawExpr) {
@@ -678,11 +1195,8 @@
 
         expr = expr
           .replace(/(\d)(π|e|\(|sin|cos|tan|log|ln|√)/g, "$1*$2")
-          .replace(/(\)|π|e)(\d|\(|π|e)/g, "$1*$2");
-
-        expr = expr.replace(/(\d+(?:\.\d+)?)!/g, "fact($1)");
-
-        expr = expr
+          .replace(/(\)|π|e)(\d|\(|π|e)/g, "$1*$2")
+          .replace(/(\d+(?:\.\d+)?)!/g, "fact($1)")
           .replace(/π/g, "Math.PI")
           .replace(/\be\b/g, "Math.E")
           .replace(/\^/g, "**")
@@ -694,17 +1208,28 @@
           .replace(/cos\(/g, "_cos(")
           .replace(/tan\(/g, "_tan(");
 
-        const _sin = function(x) { return useDegrees ? Math.sin(x * Math.PI / 180) : Math.sin(x); };
-        const _cos = function(x) { return useDegrees ? Math.cos(x * Math.PI / 180) : Math.cos(x); };
-        const _tan = function(x) {
-          if (useDegrees && Math.abs(x % 180) === 90) return NaN;
-          return useDegrees ? Math.tan(x * Math.PI / 180) : Math.tan(x);
+        const _sin = function (x) {
+          return useDegrees ? Math.sin((x * Math.PI) / 180) : Math.sin(x);
         };
 
-        const fn = new Function("_sin", "_cos", "_tan", "fact", '"use strict"; return (' + expr + ");");
-        const result = fn(_sin, _cos, _tan, factorial);
+        const _cos = function (x) {
+          return useDegrees ? Math.cos((x * Math.PI) / 180) : Math.cos(x);
+        };
 
-        if (typeof result !== "number" || !isFinite(result) || isNaN(result)) return "Error";
+        const _tan = function (x) {
+          if (useDegrees && Math.abs(x % 180) === 90) {
+            return NaN;
+          }
+          return useDegrees ? Math.tan((x * Math.PI) / 180) : Math.tan(x);
+        };
+
+        const evaluator = new Function("_sin", "_cos", "_tan", "fact", '"use strict"; return (' + expr + ");");
+        const result = evaluator(_sin, _cos, _tan, factorial);
+
+        if (typeof result !== "number" || !isFinite(result) || isNaN(result)) {
+          return "Error";
+        }
+
         return String(Math.round(result * 1e10) / 1e10);
       } catch (e) {
         return "Error";
@@ -712,16 +1237,119 @@
     }
 
     function evaluateNow() {
-      if (!currentExpr) return;
-      const ans = safeEvalMath(currentExpr);
+      if (!currentExpr) {
+        return;
+      }
+      const answer = safeEvalMath(currentExpr);
       calcExpr.textContent = currentExpr + " =";
-      calcScreen.value = ans;
-      currentExpr = ans === "Error" ? "" : ans;
+      calcScreen.value = answer;
+      currentExpr = answer === "Error" ? "" : answer;
     }
 
-    document.getElementById("calc-grid").addEventListener("click", function(e) {
+    switchToSignupBtn.addEventListener("click", showSignUpScreen);
+    switchToLoginBtn.addEventListener("click", showLogInScreen);
+    signupSubmitBtn.addEventListener("click", handleSignUp);
+    loginSubmitBtn.addEventListener("click", handleLogIn);
+    guestModeBtn.addEventListener("click", enterGuestMode);
+
+    document.getElementById("password").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (!signupSubmitBtn.classList.contains("hidden")) {
+          handleSignUp();
+        } else {
+          handleLogIn();
+        }
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", function () {
+      exitToAuth(false);
+    });
+
+    document.getElementById("guest-to-signup-btn").addEventListener("click", function () {
+      exitToAuth(true);
+    });
+
+    document.getElementById("clear-chat-btn").addEventListener("click", function () {
+      if (!currentUser) {
+        return;
+      }
+      const profile = getActiveProfile();
+      profile.chats = [];
+      saveActiveProfile(profile);
+      renderSavedChats();
+    });
+
+    document.getElementById("account-side-btn").addEventListener("click", function () {
+      if (!currentUser) {
+        return;
+      }
+
+      if (isGuest) {
+        guestModalView.classList.remove("hidden");
+        userModalView.classList.add("hidden");
+      } else {
+        guestModalView.classList.add("hidden");
+        userModalView.classList.remove("hidden");
+
+        const user = getUsers()[currentUser];
+        document.getElementById("acc-username").textContent = currentUser;
+        document.getElementById("acc-msg-count").textContent = (user.chats || []).length;
+        document.getElementById("user-bio").value = user.userBio || "";
+        document.getElementById("bot-name-input").value = user.botName || "ChatBot";
+        document.getElementById("bot-mode").value = user.mode || "balanced";
+        document.getElementById("custom-bio").value = user.customBio || "";
+        document.getElementById("new-password").value = "";
+        accountMsg.textContent = "";
+      }
+
+      accountModal.style.display = "flex";
+    });
+
+    document.getElementById("close-account-btn").addEventListener("click", function () {
+      accountModal.style.display = "none";
+    });
+
+    accountForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!currentUser || isGuest) {
+        return;
+      }
+
+      const users = getUsers();
+      const newBotName = document.getElementById("bot-name-input").value.trim() || "ChatBot";
+
+      users[currentUser].userBio = document.getElementById("user-bio").value.trim();
+      users[currentUser].botName = newBotName;
+      users[currentUser].mode = document.getElementById("bot-mode").value;
+      users[currentUser].customBio = document.getElementById("custom-bio").value.trim();
+
+      const newPass = document.getElementById("new-password").value;
+      if (newPass) {
+        users[currentUser].password = newPass;
+      }
+
+      saveUsers(users);
+      headerBotName.textContent = newBotName;
+      accountMsg.textContent = "Account saved! " + newBotName + " now uses your updated bio.";
+
+      setTimeout(function () {
+        accountModal.style.display = "none";
+      }, 900);
+    });
+
+    degToggle.addEventListener("click", function () {
+      useDegrees = !useDegrees;
+      degToggle.textContent = useDegrees ? "DEG" : "RAD";
+    });
+
+    document.getElementById("calc-grid").addEventListener("click", function (e) {
       const btn = e.target.closest("button");
-      if (!btn) return;
+      if (!btn) {
+        return;
+      }
+
       const val = btn.dataset.val;
 
       if (val === "C") {
@@ -737,7 +1365,9 @@
         }
         calcScreen.value = currentExpr || "0";
       } else {
-        if (calcScreen.value === "Error") currentExpr = "";
+        if (calcScreen.value === "Error") {
+          currentExpr = "";
+        }
         currentExpr += val;
         calcScreen.value = currentExpr;
       }
@@ -745,7 +1375,7 @@
 
     document.getElementById("calc-equals-bar").addEventListener("click", evaluateNow);
 
-    document.getElementById("toggle-calc-btn").addEventListener("click", function() {
+    document.getElementById("toggle-calc-btn").addEventListener("click", function () {
       const panel = document.getElementById("calc-panel");
       if (window.innerWidth <= 860) {
         panel.classList.toggle("mobile-show");
@@ -754,9 +1384,11 @@
       }
     });
 
-    document.getElementById("send-calc-to-chat").addEventListener("click", function() {
+    document.getElementById("send-calc-to-chat").addEventListener("click", function () {
       const input = document.getElementById("chat-input");
-      if (input.disabled) return;
+      if (input.disabled) {
+        return;
+      }
       const modeTag = useDegrees ? "degrees" : "radians";
       const exprText = calcExpr.textContent ? calcExpr.textContent + " " + calcScreen.value : calcScreen.value;
       input.value = "Can you check and explain this scientific calculation (" + modeTag + "): " + exprText;
@@ -783,18 +1415,24 @@
         "https://jsdelivr.net",
         "https://esm.sh"
       ];
+
       for (const url of urls) {
         try {
           return await import(url);
         } catch (e) {}
       }
+
       throw new Error("Could not reach AI CDN. Check your internet connection.");
     }
 
-    window.startAIModel = async function() {
-      if (generator || isLoading) return;
+    window.startAIModel = async function () {
+      if (generator || isLoading) {
+        return;
+      }
+
       isLoading = true;
       aiStatus.textContent = "Connecting to AI engine...";
+
       try {
         const lib = await loadTransformersLibrary();
         generator = await lib.pipeline(
@@ -802,7 +1440,7 @@
           "onnx-community/Qwen2.5-0.5B-Instruct",
           {
             dtype: "q4",
-            progress_callback: function(p) {
+            progress_callback: function (p) {
               if (p.status === "progress") {
                 aiStatus.textContent = "Downloading AI brain: " + Math.round(p.progress) + "%";
               } else if (p.status === "initiate") {
@@ -811,6 +1449,7 @@
             }
           }
         );
+
         aiStatus.textContent = "🟢 Ready — Math, JS / HTML / Python & Jokes";
         chatInput.disabled = false;
         sendBtn.disabled = false;
@@ -822,14 +1461,21 @@
       }
     };
 
-    if (currentUser) window.startAIModel();
+    if (currentUser) {
+      window.startAIModel();
+    }
 
-    chatForm.addEventListener("submit", async function(e) {
+    chatForm.addEventListener("submit", async function (e) {
       e.preventDefault();
-      if (!generator || !currentUser) return;
+
+      if (!generator || !currentUser) {
+        return;
+      }
 
       const text = chatInput.value.trim();
-      if (!text) return;
+      if (!text) {
+        return;
+      }
 
       const profile = getActiveProfile();
       profile.chats.push({ role: "user", content: text });
@@ -868,11 +1514,6 @@
         sendBtn.disabled = false;
         chatInput.focus();
       }
-    });
-  </script>
-</body>
-</html>
-
     });
   </script>
 </body>
