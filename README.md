@@ -16,6 +16,7 @@ A 100% browser-based AI chatbot built with pure HTML, CSS, and JavaScript. No **
   - Switch between **All-Rounder**, **Strict Coding & Math Tutor**, and **Stand-Up Comedian** modes.
 - **Code Blocks with One-Click Copy:** Cleanly formats **JavaScript**, **HTML**, and **Python** responses with a **Copy Code** button.
 - **Side-by-Side Scientific Calculator:** Includes `sin`, `cos`, `tan` (**DEG / RAD** toggle), `log`, `ln`, `√`, `xʸ`, `n!`, `%`, `π`, `e`, and a button to send calculations directly to the AI for step-by-step explanations.
+- **Panic Button** Switch to 3 different learning sites: **ST math**, **Google Classroom**, or **Khan Academy**. Use this button by either clicking the button or hitting Escape (esc) on your keyboard. You can also customize which one the panic key goes to in your account.
 #
 ## 🚀 How To Use
 
