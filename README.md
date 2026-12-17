@@ -19,7 +19,7 @@ A 100% browser-based AI chatbot built with pure HTML, CSS, and JavaScript. No **
 #
 ## 🚀 How To Use
 
-1.  Go to (https://https://nitrospear5654.github.io/ChatBot/) to enter the system!
+1.  Go to (https://nitrospear5654.github.io/ChatBot/) to enter the system!
 2.  Either continue as Guest, create a account, or log in!
 3.  Ta-Da! You did it! Now you can change your bio, change your name and/or the AI's name, and use the calculator!
 #
