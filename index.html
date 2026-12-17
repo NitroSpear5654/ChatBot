@@ -179,7 +179,13 @@
 
   <div id="account-modal" class="modal-backdrop">
     <div class="card">
-      <div class="modal-header"><h3>👤 Your Account</h3><button id="close-account-btn" class="close-btn" type="button">&times;</button></div>
+      <div class="modal-header"><h3>👤 Settings & Account</h3><button id="close-account-btn" class="close-btn" type="button">&times;</button></div>
+      <label for="panic-dest">🚨 Panic Button Destination (Click or Double-Esc)</label>
+      <select id="panic-dest">
+        <option value="https://stmath.com">ST Math</option>
+        <option value="https://google.com">Google Classroom</option>
+        <option value="https://khanacademy.org">Khan Academy</option>
+      </select>
       <div id="guest-modal-view" class="hidden">
         <div class="guest-notice">You are in <strong>Guest Mode</strong>. Nothing is saved once you leave or refresh.</div>
         <button id="guest-to-signup-btn" class="btn-green" type="button">Create an Account to Save Chats</button>
@@ -189,7 +195,7 @@
         <div id="account-msg" class="msg-status ok"></div>
         <form id="account-form">
           <label for="user-bio">Your Bio (So the AI knows you better)</label>
-          <textarea id="user-bio" rows="3" placeholder="e.g., I'm a student learning Python and algebra."></textarea>
+          <textarea id="user-bio" rows="2" placeholder="e.g., I'm a student learning Python and algebra."></textarea>
           <label for="bot-name-input">AI Bot Name (Default: ChatBot)</label>
           <input id="bot-name-input" type="text" placeholder="ChatBot" required />
           <label for="bot-mode">AI Specialty Mode</label>
@@ -223,20 +229,25 @@
 
   <script>
     const byId = (id) => document.getElementById(id);
+    const DEFAULT_PANIC = "https://stmath.com";
     const store = { users: {}, current: null };
     let currentUser = null, isGuest = false, currentExpr = "", useDegrees = true, lastEscTime = 0, gameLoop = null;
-    let guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", chats: [] };
-
-    const triggerPanic = () => window.location.replace("https://stmath.com");
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { if (Date.now() - lastEscTime < 500) triggerPanic(); lastEscTime = Date.now(); }
-    });
+    let guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", panicUrl: DEFAULT_PANIC, chats: [] };
 
     const getUsers = () => { try { const r = localStorage.getItem("ai_users"); if (r) store.users = JSON.parse(r); } catch (e) {} return store.users; };
     const saveUsers = (u) => { store.users = u; try { localStorage.setItem("ai_users", JSON.stringify(u)); } catch (e) {} };
     const setSavedUser = (name) => { store.current = name; try { name ? localStorage.setItem("ai_current_user", name) : localStorage.removeItem("ai_current_user"); } catch (e) {} };
     const getProfile = () => isGuest ? guestSession : getUsers()[currentUser];
     const saveProfile = (p) => { if (isGuest) { guestSession = p; return; } const u = getUsers(); u[currentUser] = p; saveUsers(u); };
+
+    const triggerPanic = () => {
+      const p = currentUser ? getProfile() : null;
+      window.location.replace((p && p.panicUrl) || DEFAULT_PANIC);
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { if (Date.now() - lastEscTime < 500) triggerPanic(); lastEscTime = Date.now(); }
+    });
 
     function toggleAuthUI(signUp) {
       byId("auth-msg").textContent = "";
@@ -266,7 +277,7 @@
       if (!name || !pass) { byId("auth-msg").textContent = "Please enter both a name and password."; return; }
       if (isSignUp) {
         if (users[name]) { byId("auth-msg").textContent = "Name already taken. Click Back to Log In."; return; }
-        users[name] = { password: pass, userBio: "", botName: "ChatBot", mode: "balanced", customBio: "", chats: [] };
+        users[name] = { password: pass, userBio: "", botName: "ChatBot", mode: "balanced", customBio: "", panicUrl: DEFAULT_PANIC, chats: [] };
         saveUsers(users);
       } else if (!users[name] || users[name].password !== pass) {
         byId("auth-msg").textContent = "Wrong name or password."; return;
@@ -346,7 +357,7 @@
       if (/joke|funny|pun|laugh/.test(low)) return jokes[Math.floor(Math.random() * jokes.length)];
       if (low.includes("python")) return "```python\ndef greet(name):\n    return f\"Hello, {name}! 2 + 2 = {2 + 2}\"\n\nprint(greet(\"" + currentUser + "\"))\n```";
       if (low.includes("html")) return "```html\n<!DOCTYPE html>\n<html>\n<body>\n  <h1>Hello, " + currentUser + "!</h1>\n</body>\n</html>\n```";
-      if (/javascript|\bjs\b|code/.test(low)) return "```javascript\nconst sum = (arr) => arr.reduce((a, b) => a + b, 0);\nconsole.log(sum());\n```";
+      if (/javascript|\bjs\b|code/.test(low)) return "```javascript\nconst sum = (arr) => arr.reduce((a, b) => a + b, 0);\nconsole.log(sum([1, 2, 3, 4]));\n```";
       const clean = prompt.replace(/can you check and explain this scientific calculation \((degrees|radians)\):|what is|calculate|solve|=|\?/gi, "").trim();
       if (/[0-9]/.test(clean) && /[+\-*/^%√π()]|sin|cos|tan|log|ln/.test(clean)) {
         const ans = safeEvalMath(clean);
@@ -453,17 +464,25 @@
     byId("switch-to-login-btn").onclick = () => toggleAuthUI(false);
     byId("signup-submit-btn").onclick = () => handleAuth(true);
     byId("login-submit-btn").onclick = () => handleAuth(false);
-    byId("guest-mode-btn").onclick = () => { guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", chats: [] }; openWorkspace("Guest", true); };
+    byId("guest-mode-btn").onclick = () => { guestSession = { botName: "ChatBot", mode: "balanced", userBio: "", customBio: "", panicUrl: DEFAULT_PANIC, chats: [] }; openWorkspace("Guest", true); };
     byId("password").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); handleAuth(!byId("signup-submit-btn").classList.contains("hidden")); } };
     byId("logout-btn").onclick = () => { isGuest = false; currentUser = null; setSavedUser(null); byId("username").value = ""; byId("password").value = ""; byId("account-modal").style.display = "none"; byId("workspace").style.display = "none"; byId("auth-screen").style.display = "block"; toggleAuthUI(false); };
     byId("guest-to-signup-btn").onclick = () => { byId("logout-btn").click(); toggleAuthUI(true); };
     byId("clear-chat-btn").onclick = () => { const p = getProfile(); p.chats = []; saveProfile(p); renderChats(); };
 
+    byId("panic-dest").onchange = () => {
+      if (!currentUser) return;
+      const p = getProfile();
+      p.panicUrl = byId("panic-dest").value;
+      saveProfile(p);
+    };
+
     byId("account-side-btn").onclick = () => {
+      const u = getProfile();
+      byId("panic-dest").value = u.panicUrl || DEFAULT_PANIC;
       byId("guest-modal-view").classList.toggle("hidden", !isGuest);
       byId("user-modal-view").classList.toggle("hidden", isGuest);
       if (!isGuest) {
-        const u = getProfile();
         byId("acc-username").textContent = currentUser; byId("acc-msg-count").textContent = (u.chats || []).length;
         byId("user-bio").value = u.userBio || ""; byId("bot-name-input").value = u.botName || "ChatBot";
         byId("bot-mode").value = u.mode || "balanced"; byId("custom-bio").value = u.customBio || "";
@@ -475,6 +494,7 @@
     byId("account-form").onsubmit = (e) => {
       e.preventDefault(); if (isGuest) return;
       const u = getProfile();
+      u.panicUrl = byId("panic-dest").value;
       u.userBio = byId("user-bio").value.trim(); u.botName = byId("bot-name-input").value.trim() || "ChatBot";
       u.mode = byId("bot-mode").value; u.customBio = byId("custom-bio").value.trim();
       if (byId("new-password").value) u.password = byId("new-password").value;
