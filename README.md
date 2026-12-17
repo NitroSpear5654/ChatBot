@@ -1,6 +1,6 @@
 # 🤖 ChatBot — Browser AI, Coding & Scientific Calculator
 
-A 100% browser-based AI chatbot built with pure HTML, CSS, and JavaScript. No API keys, no backend servers, and no subscriptions required—everything runs locally in the user's browser and hosts for free on **GitHub Pages**.
+A 100% browser-based AI chatbot built with pure HTML, CSS, and JavaScript. No **API keys**, **backend servers**, and no **subscriptions required**—everything runs locally in the user's browser and hosts for **free** on **GitHub Pages**. For school devices that have their AI blocked, you can use this **Unblocked AI Chatbot**.
 
 ## ✨ Features
 
