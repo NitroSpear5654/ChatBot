@@ -1411,18 +1411,21 @@
     let isLoading = false;
 
     async function loadTransformersLibrary() {
-      const urls = [
-        "https://jsdelivr.net",
-        "https://esm.sh"
-      ];
+      const cdnBase = "https://jsdelivr.net";
+      const backupBase = "https://esm.sh";
+      const pkg = "@huggingface/transformers@3.4.0";
+      const urls = [cdnBase + pkg, backupBase + pkg];
 
       for (const url of urls) {
         try {
-          return await import(url);
+          const mod = await import(url);
+          if (mod && mod.pipeline) {
+            return mod;
+          }
         } catch (e) {}
       }
 
-      throw new Error("Could not reach AI CDN. Check your internet connection.");
+      throw new Error("Could not download Transformers.js from CDN.");
     }
 
     window.startAIModel = async function () {
@@ -1431,20 +1434,22 @@
       }
 
       isLoading = true;
-      aiStatus.textContent = "Connecting to AI engine...";
+      aiStatus.textContent = "Step 1/2: Loading AI library...";
 
       try {
         const lib = await loadTransformersLibrary();
+        aiStatus.textContent = "Step 2/2: Downloading AI brain (~350MB, one-time)...";
+
         generator = await lib.pipeline(
           "text-generation",
           "onnx-community/Qwen2.5-0.5B-Instruct",
           {
             dtype: "q4",
             progress_callback: function (p) {
-              if (p.status === "progress") {
+              if (p.status === "progress" && typeof p.progress === "number") {
                 aiStatus.textContent = "Downloading AI brain: " + Math.round(p.progress) + "%";
               } else if (p.status === "initiate") {
-                aiStatus.textContent = "Loading model files...";
+                aiStatus.textContent = "Fetching " + (p.file || "model files") + "...";
               }
             }
           }
